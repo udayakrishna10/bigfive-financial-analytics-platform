@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, TickerData } from '../services/api';
-import { TrendingUp, TrendingDown, AlertTriangle, RefreshCw, Radio } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Radio } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, YAxis } from 'recharts';
 import { getLogo } from '../helpers/logos';
 import { CryptoCards } from './CryptoCards';
@@ -92,42 +92,31 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                 <div
                   key={s.ticker}
                   onClick={() => onTickerSelect?.(s.ticker)}
-                  className={`bg-white dark:bg-slate-800/50 border border-gray-200 dark:border-slate-700/50 p-3 rounded-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 cursor-pointer transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 ${livePoint ? 'ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5' : ''}`}
+                  className={`bg-white dark:bg-slate-800/50 border border-gray-200 dark:border-slate-700/50 p-2.5 rounded-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 flex flex-col justify-between h-[100px] overflow-hidden relative ${livePoint ? 'ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5' : ''}`}
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-1.5">
-                        {getLogo(s.ticker) && <img src={getLogo(s.ticker) || ""} alt={s.ticker} className="w-5 h-5 object-contain" />}
-                        <p className="text-gray-700 dark:text-slate-400 text-[10px] font-bold uppercase tracking-tight">{s.ticker}</p>
-                      </div>
-                      <h3 className="text-xl font-black text-gray-900 dark:text-white">
-                        ${typeof displayPrice === 'number' ? displayPrice.toFixed(2) : '0.00'}
-                      </h3>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        {livePoint && (
-                          <span className="text-[9px] text-emerald-500 font-black animate-pulse flex items-center gap-0.5">
-                            <Radio size={8} /> LIVE
-                          </span>
-                        )}
-                        <div className="flex flex-col">
-                          <span className={`text-sm font-black leading-none ${displayReturn >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-                            {displayReturn >= 0 ? '+' : ''}{displayReturn.toFixed(2)}%
-                          </span>
-                          <span className="text-[8px] text-gray-400 dark:text-slate-500 font-semibold uppercase tracking-wider leading-none mt-0.5">
-                            today
-                          </span>
-                        </div>
-                      </div>
+                  {/* Top Row: Logo, Ticker, Price, Return */}
+                  <div className="relative flex justify-between items-center z-10 w-full mb-1">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      {getLogo(s.ticker) && <img src={getLogo(s.ticker) || ""} alt={s.ticker} className="w-4 h-4 object-contain" />}
+                      <span className="text-gray-900 dark:text-white text-xs font-black uppercase tracking-tight">{s.ticker}</span>
+                      {livePoint && (
+                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shrink-0" title="LIVE" />
+                      )}
                     </div>
-                    <div className={`p-1.5 rounded-lg flex flex-col items-center justify-center transition-colors duration-300 ${displayReturn >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>
-                      {displayReturn >= 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-black text-gray-900 dark:text-white font-mono">
+                        ${typeof displayPrice === 'number' ? displayPrice.toFixed(2) : '0.00'}
+                      </span>
+                      <span className={`text-[10px] font-black font-mono px-1 py-0.5 rounded ${displayReturn >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
+                        {displayReturn >= 0 ? '+' : ''}{displayReturn.toFixed(2)}%
+                      </span>
                     </div>
                   </div>
 
-                  {/* Sparkline Mini Chart */}
+                  {/* Sparkline Mini Chart in the center */}
                   {s.history && s.history.length > 0 && (
-                    <div className="h-10 mt-2 mb-1 pointer-events-none opacity-80">
+                    <div className="h-8 w-full pointer-events-none opacity-85 z-10">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={s.history}>
                           <YAxis domain={['dataMin', 'dataMax']} hide />
@@ -144,15 +133,16 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                     </div>
                   )}
 
-                  <div className="mt-2 pt-2 border-t border-gray-200 dark:border-slate-700 flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-gray-500 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider">RSI</span>
+                  {/* Bottom Row: RSI stats */}
+                  <div className="relative pt-1 border-t border-gray-200/50 dark:border-slate-800/80 flex items-center justify-between z-10">
+                    <div className="flex items-center gap-1">
+                      <span className="text-gray-500 dark:text-slate-400 text-[8px] font-bold uppercase tracking-wider">RSI (14)</span>
                       {!livePoint && (
-                        <span className="text-[7px] text-gray-400 dark:text-slate-600 font-bold uppercase tracking-wider border border-gray-200 dark:border-slate-700 px-0.5 rounded">prev</span>
+                        <span className="text-[7px] text-gray-400 dark:text-slate-600 font-bold uppercase tracking-wider border border-gray-200/50 dark:border-slate-800/80 px-0.5 rounded">prev</span>
                       )}
                     </div>
-                    <span className={`font-mono font-bold text-xs ${s.rsi_14 > 70 ? 'text-rose-500' : s.rsi_14 < 30 ? 'text-emerald-500' : 'text-gray-900 dark:text-slate-200'}`}>
-                      {s.rsi_14?.toFixed(2) || "N/A"}
+                    <span className={`font-mono font-bold text-[10px] ${s.rsi_14 > 70 ? 'text-rose-500' : s.rsi_14 < 30 ? 'text-emerald-500' : 'text-gray-900 dark:text-slate-200'}`}>
+                      {s.rsi_14?.toFixed(1) || "N/A"}
                     </span>
                   </div>
                 </div>
