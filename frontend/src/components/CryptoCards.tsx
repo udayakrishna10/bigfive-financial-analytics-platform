@@ -101,7 +101,7 @@ export function CryptoCards({ onTickerSelect, historicalData = [], realtimeUpdat
     ];
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 h-full">
             {cryptos.map(({ name, symbol, cgKey }) => {
                 const bqData = historicalData.find(h => h.ticker === symbol);
                 const cgData = crypto ? crypto[cgKey] : null;
@@ -123,7 +123,7 @@ export function CryptoCards({ onTickerSelect, historicalData = [], realtimeUpdat
                     <div
                         key={symbol}
                         onClick={() => onTickerSelect?.(symbol)}
-                        className={`relative overflow-hidden bg-gradient-to-br p-4 rounded-2xl border shadow-lg flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer
+                        className={`relative overflow-hidden bg-gradient-to-br p-4 rounded-2xl border shadow-lg flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer flex-1
                             ${symbol === 'BTC' ? 
                                 'from-orange-50/80 via-white to-amber-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/20 border-orange-100 dark:border-orange-900/30 hover:border-orange-500/40 dark:hover:border-orange-500/40 shadow-orange-500/5' : 
                                 'from-blue-50/80 via-white to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/20 border-blue-100 dark:border-blue-900/30 hover:border-blue-500/40 dark:hover:border-blue-500/40 shadow-blue-500/5'
