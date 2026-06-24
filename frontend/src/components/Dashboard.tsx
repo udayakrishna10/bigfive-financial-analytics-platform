@@ -184,9 +184,9 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
 
       {/* Footer Note - Always visible */}
       <div className="flex items-center justify-center gap-1.5 mt-auto flex-shrink-0 pt-1">
-        <div className="h-1 w-1 rounded-full bg-blue-500 animate-pulse" />
-        <p className="text-[9px] text-gray-500 dark:text-slate-500 font-medium">
-          Market Data refreshes weekdays at 8:00 PM ET
+        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+        <p className="text-[10px] text-gray-500 dark:text-slate-400 font-bold uppercase tracking-wider font-mono">
+          Data updates daily by 9:00 PM ET
         </p>
       </div>
     </div>
