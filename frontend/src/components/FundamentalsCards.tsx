@@ -102,6 +102,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     const formatDebtToEq = (val: number | null) => (val ? `${(val / 100).toFixed(2)}x` : 'N/A');
     const formatCurrency = (val: number | null) => {
         if (!val) return 'N/A';
+        if (Math.abs(val) > 1e12) return `$${(val / 1e12).toFixed(2)}T`;
         if (Math.abs(val) > 1e9) return `$${(val / 1e9).toFixed(1)}B`;
         if (Math.abs(val) > 1e6) return `$${(val / 1e6).toFixed(1)}M`;
         return `$${val.toLocaleString()}`;
@@ -210,31 +211,38 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                 </div>
 
                 {/* Key Fundamentals Table Card */}
-                <div className="relative flex flex-col bg-white dark:bg-slate-800/50 p-3 rounded-2xl border border-gray-200 dark:border-slate-700/50 shadow-lg overflow-hidden flex-1 min-h-0 z-10">
-                    <div className="relative flex-1 overflow-auto pr-1 scrollbar-hide z-10">
-                        <table className="w-full text-left text-xs whitespace-nowrap">
+                <div className="relative flex flex-col bg-white dark:bg-slate-800/50 p-3 rounded-2xl border border-gray-200 dark:border-slate-700/50 shadow-lg overflow-hidden flex-1 min-h-0 z-10 w-full">
+                    <div className="relative flex-1 pr-1 scrollbar-hide z-10 w-full h-full">
+                        <table className="w-full h-full text-left text-[10px] md:text-xs table-fixed">
+                            <colgroup>
+                                <col className="w-[18%]" />
+                                <col className="w-[15%]" />
+                                <col className="w-[23%]" />
+                                <col className="w-[22%]" />
+                                <col className="w-[22%]" />
+                            </colgroup>
                             <thead>
                                 <tr className="border-b border-indigo-100 dark:border-indigo-500/20 text-slate-500 dark:text-slate-400">
-                                    <th className="pb-2 font-bold">Ticker</th>
-                                    <th className="pb-2 font-bold text-right pt-0">P/E</th>
-                                    <th className="pb-2 font-bold text-right">Mkt Cap</th>
-                                    <th className="pb-2 font-bold text-right">Rev Grwth</th>
-                                    <th className="pb-2 font-bold text-right">Net Margin</th>
+                                    <th className="pb-2 font-bold truncate">Ticker</th>
+                                    <th className="pb-2 font-bold text-right pt-0 truncate">P/E</th>
+                                    <th className="pb-2 font-bold text-right truncate">Cap</th>
+                                    <th className="pb-2 font-bold text-right truncate">Growth</th>
+                                    <th className="pb-2 font-bold text-right truncate">Margin</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {filteredFundamentals.map(fund => (
                                     <tr key={fund.ticker} className="border-b border-gray-100 dark:border-slate-800/80 last:border-0 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-colors">
-                                        <td className="py-2 px-1 font-bold text-gray-800 dark:text-gray-200">
-                                            <div className="flex items-center gap-1">
-                                                {getLogo(fund.ticker) && <img src={getLogo(fund.ticker) || ''} alt="" className="w-3.5 h-3.5 object-contain" />}
-                                                {fund.ticker}
+                                        <td className="py-1 px-0.5 font-black text-gray-800 dark:text-gray-200 truncate">
+                                            <div className="flex items-center gap-1 min-w-0">
+                                                {getLogo(fund.ticker) && <img src={getLogo(fund.ticker) || ''} alt="" className="w-3.5 h-3.5 object-contain shrink-0" />}
+                                                <span className="truncate">{fund.ticker}</span>
                                             </div>
                                         </td>
-                                        <td className={`py-2 text-right font-mono text-[11px] ${getIndicatorColor('trailingPE', fund.trailingPE)}`}>{formatRatio(fund.trailingPE)}</td>
-                                        <td className="py-2 text-right text-gray-700 dark:text-gray-300 font-medium font-mono text-[11px]">{formatCurrency(fund.marketCap)}</td>
-                                        <td className={`py-2 text-right font-mono text-[11px] ${getIndicatorColor('revenueGrowth', fund.revenueGrowth)}`}>{formatPercent(fund.revenueGrowth)}</td>
-                                        <td className={`py-2 text-right font-mono text-[11px] ${getIndicatorColor('profitMargins', fund.profitMargins)}`}>{formatPercent(fund.profitMargins)}</td>
+                                        <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('trailingPE', fund.trailingPE)}`}>{formatRatio(fund.trailingPE)}</td>
+                                        <td className="py-1 px-0.5 text-right text-gray-700 dark:text-gray-300 font-medium font-mono text-[10px] md:text-[11px] truncate">{formatCurrency(fund.marketCap)}</td>
+                                        <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('revenueGrowth', fund.revenueGrowth)}`}>{formatPercent(fund.revenueGrowth)}</td>
+                                        <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('profitMargins', fund.profitMargins)}`}>{formatPercent(fund.profitMargins)}</td>
                                     </tr>
                                 ))}
                             </tbody>
