@@ -62,6 +62,10 @@ STOCK_KEYWORDS = [
     "stock", "shares", "earnings", "quarter", "q1", "q2", "q3", "q4",
     "guidance", "outlook", "revenue", "profit", "loss", "valuation",
     "price target", "analyst", "dividend",
+    # Broader financial terms to increase hit rate
+    "market", "invest", "growth", "forecast", "report", "results",
+    "ceo", "acquisition", "deal", "buyback", "rally", "decline", "surge",
+    "beat", "miss", "upgrade", "downgrade", "ipo", "sec", "antitrust",
 ]
 
 # Crypto keywords to filter out from stock news
@@ -211,13 +215,17 @@ def archive_to_gcs(ticker: str, question: str, answer: str):
     except Exception as e:
         logger.error(f"Archive failed: {e}")
 
-def is_stock_related(title: str, description: str, company: str) -> bool:
+def is_stock_related(title: str, description: str, company: str, strict: bool = True) -> bool:
     text = f"{title or ''} {description or ''}".lower()
-    if company.lower() not in text:
-        return False
     # Filter out crypto-related articles
     if any(crypto_word in text for crypto_word in CRYPTO_KEYWORDS):
         return False
+    # In strict mode, company name must appear AND a stock keyword
+    if strict:
+        if company.lower() not in text:
+            return False
+        return any(k in text for k in STOCK_KEYWORDS)
+    # In relaxed mode, just need a stock keyword (company already in query)
     return any(k in text for k in STOCK_KEYWORDS)
 
 # Simple in-memory cache for news
@@ -1206,80 +1214,96 @@ def news_sentiment(ticker: str = "AAPL", limit: int = 10):
     # For ALL, fetch news for each BigFive company individually to ensure balanced coverage
     if symbol == "ALL":
         filtered = []
-        articles_per_company = 2  # Get 2 articles per company for balance
-        
+        articles_per_company = 3  # Get 3 articles per company for balance
+        lookback_days = 14  # Wider window — more chances to find articles
+
         for t_code in BIG_FIVE_TICKERS:
             company = TICKER_TO_COMPANY[t_code]
-            q_param = f'"{company}" AND (stock OR earnings OR analyst OR revenue OR profit)'
-            
-            three_days_ago = (datetime.now() - pd.Timedelta(days=7)).strftime('%Y-%m-%d')
+            ticker_alias = t_code  # e.g. "AAPL"
+            # Broader query: company name OR ticker symbol, plus common financial terms
+            q_param = f'("{company}" OR {ticker_alias}) AND (stock OR earnings OR revenue OR market OR results OR growth OR deal)'
+
+            since_date = (datetime.now() - pd.Timedelta(days=lookback_days)).strftime('%Y-%m-%d')
             params = {
                 "q": q_param,
                 "apiKey": NEWS_API_KEY,
-                "domains": FINANCE_DOMAINS,
-                "pageSize": articles_per_company * 3,  # Fetch extra to filter
+                # NOTE: 'domains' filter is a NewsAPI paid feature that silently
+                # kills results on the free plan — omitted intentionally.
+                "pageSize": articles_per_company * 8,  # Fetch wide, filter tight
                 "sortBy": "publishedAt",
-                "from": three_days_ago
+                "language": "en",
+                "from": since_date,
             }
-            
+
             try:
-                resp = requests.get("https://newsapi.org/v2/everything", params=params)
+                resp = requests.get("https://newsapi.org/v2/everything", params=params, timeout=10)
                 resp.raise_for_status()
-                articles = resp.json().get("articles", [])
+                data = resp.json()
+                if data.get("status") == "error":
+                    logger.error(f"NewsAPI error for {company}: {data.get('message')}")
+                    articles = []
+                else:
+                    articles = data.get("articles", [])
+                logger.info(f"NewsAPI returned {len(articles)} raw articles for {company}")
             except Exception as e:
                 logger.error(f"NewsAPI error for {company}: {e}")
                 continue
-            
+
             # Filter articles for this company
             company_articles = []
             for a in articles:
                 url = a.get("url")
-                if not url or "removed.com" in url:
+                if not url or "removed.com" in url or url == "https://removed.com":
                     continue
-                
-                text = f"{a.get('title') or ''} {a.get('description') or ''}".lower()
-                
-                # Filter out crypto
-                if any(crypto_word in text for crypto_word in CRYPTO_KEYWORDS):
-                    continue
-                
-                # Ensure it's stock-related
-                if any(k in text for k in STOCK_KEYWORDS):
+
+                # Relaxed filter: no mandatory company-name-in-body requirement
+                # (company is already baked into the query string)
+                if is_stock_related(a.get("title"), a.get("description"), company, strict=False):
                     company_articles.append({
                         "title": a["title"],
                         "source": a["source"]["name"],
                         "url": a["url"],
                         "publishedAt": a.get("publishedAt"),
-                        "ticker": company.upper()
+                        "ticker": t_code,
                     })
-                
+
                 if len(company_articles) >= articles_per_company:
                     break
-            
+
+            logger.info(f"After filtering: {len(company_articles)} articles kept for {company}")
             filtered.extend(company_articles)
-        
+
         # Sort all articles by date
         filtered.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
         
     else:
-        # Single company query (existing logic)
+        # Single company query
         company = TICKER_TO_COMPANY.get(symbol, symbol)
-        q_param = f'"{company}" AND (stock OR earnings OR analyst)'
+        # Broader query: company name OR ticker symbol
+        q_param = f'("{company}" OR {symbol}) AND (stock OR earnings OR revenue OR market OR results OR growth OR deal OR analyst)'
 
-        three_days_ago = (datetime.now() - pd.Timedelta(days=7)).strftime('%Y-%m-%d')
+        since_date = (datetime.now() - pd.Timedelta(days=14)).strftime('%Y-%m-%d')
         params = {
             "q": q_param,
             "apiKey": NEWS_API_KEY,
-            "domains": FINANCE_DOMAINS,
-            "pageSize": limit * 5,
+            # NOTE: 'domains' filter is a NewsAPI paid feature that silently
+            # kills results on the free plan — omitted intentionally.
+            "pageSize": min(limit * 10, 100),  # Cast a wide net
             "sortBy": "publishedAt",
-            "from": three_days_ago
+            "language": "en",
+            "from": since_date,
         }
 
         try:
-            resp = requests.get("https://newsapi.org/v2/everything", params=params)
+            resp = requests.get("https://newsapi.org/v2/everything", params=params, timeout=10)
             resp.raise_for_status()
-            articles = resp.json().get("articles", [])
+            data = resp.json()
+            if data.get("status") == "error":
+                logger.error(f"NewsAPI error: {data.get('message')}")
+                articles = []
+            else:
+                articles = data.get("articles", [])
+            logger.info(f"NewsAPI returned {len(articles)} raw articles for {symbol}")
         except Exception as e:
             logger.error(f"NewsAPI error: {e}")
             articles = []
@@ -1288,20 +1312,22 @@ def news_sentiment(ticker: str = "AAPL", limit: int = 10):
         for a in articles:
             # Skip broken links
             url = a.get("url")
-            if not url or "removed.com" in url:
+            if not url or "removed.com" in url or url == "https://removed.com":
                 continue
 
-            if is_stock_related(a.get("title"), a.get("description"), TICKER_TO_COMPANY.get(symbol, symbol)):
+            # Relaxed: no mandatory company-name-in-body (query already scoped to company)
+            if is_stock_related(a.get("title"), a.get("description"), company, strict=False):
                 filtered.append({
                     "title": a["title"],
                     "source": a["source"]["name"],
                     "url": a["url"],
                     "publishedAt": a.get("publishedAt"),
-                    "ticker": TICKER_TO_COMPANY.get(symbol, symbol).upper()
+                    "ticker": symbol,
                 })
             if len(filtered) >= limit:
                 break
-                
+
+        logger.info(f"After filtering: {len(filtered)} articles kept for {symbol}")
         # Sort by date
         filtered.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
 
@@ -1532,7 +1558,10 @@ def get_economic_indicators(days: int = 365):
                 l.units,
                 p.value as prev_value,
                 p.observation_date as prev_date,
-                SAFE_DIVIDE((l.value - p.value), p.value) * 100 as change_pct,
+                CASE 
+                    WHEN l.units = 'Percent' THEN (l.value - p.value)
+                    ELSE SAFE_DIVIDE((l.value - p.value), p.value) * 100 
+                END as change_pct,
                 h.history
             FROM ranked_data l
             LEFT JOIN ranked_data p 

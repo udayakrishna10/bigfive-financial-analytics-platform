@@ -7,6 +7,7 @@ import { CryptoCards } from './CryptoCards';
 import { useRealtimeData } from '../hooks/useRealtimeData';
 import { FundamentalsCards } from './FundamentalsCards';
 import { SentimentFeed } from './SentimentFeed';
+import { MacroCards } from './MacroCards';
 
 interface DashboardProps {
   onTickerSelect?: (ticker: string) => void;
@@ -67,7 +68,7 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
   const cryptoStocks = stocks.filter(s => ['BTC', 'ETH'].includes(s.ticker));
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-auto lg:h-[calc(100vh-80px)] overflow-y-auto lg:overflow-hidden pb-2">
+    <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-auto lg:h-[calc(100vh-80px)] lg:overflow-hidden pb-2">
       {/* Tech Stocks Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 p-4 rounded-2xl border border-blue-100 dark:border-blue-900/30 shadow-lg flex-shrink-0">
         <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '24px 24px' }}></div>
@@ -162,28 +163,21 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
       </div>
 
       {/* Bottom Row - Takes remaining height on desktop, flows naturally on mobile */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 lg:min-h-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 lg:min-h-0 overflow-hidden">
 
-        {/* Crypto Section (Col Span 3) */}
-        <div className="lg:col-span-3 flex flex-col h-fit bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-slate-900 dark:via-slate-900 dark:to-purple-950 p-3 rounded-2xl border border-purple-100 dark:border-purple-900/30 shadow-lg relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '24px 24px' }}></div>
-          <div className="relative flex-1 flex flex-col min-h-0">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-sm font-black bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 dark:from-purple-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent">Crypto Markets</h2>
-            </div>
-            <div className="flex-1 overflow-auto pr-1">
-              <CryptoCards onTickerSelect={onTickerSelect} historicalData={cryptoStocks} realtimeUpdates={realtimeData} />
-            </div>
-          </div>
+        {/* Crypto Column (Col Span 3) */}
+        <div className="lg:col-span-3 flex flex-col gap-3 h-full">
+          <CryptoCards onTickerSelect={onTickerSelect} historicalData={cryptoStocks} realtimeUpdates={realtimeData} />
         </div>
 
-        {/* Global Fundamentals Section (Col Span 5) */}
-        <div className="lg:col-span-6 xl:col-span-5 flex flex-col h-fit overflow-hidden">
+        {/* Macro & Fundamentals Column (Col Span 4) */}
+        <div className="lg:col-span-4 flex flex-col gap-3 h-full overflow-hidden">
+          <MacroCards />
           <FundamentalsCards compact={true} />
         </div>
 
-        {/* News & Sentiment Feed (Col Span 4) */}
-        <div className="lg:col-span-3 xl:col-span-4 flex flex-col h-[400px] lg:h-full min-h-0 overflow-hidden">
+        {/* News Column (Col Span 5) - News More Wider */}
+        <div className="lg:col-span-5 flex flex-col h-full overflow-hidden">
           <SentimentFeed />
         </div>
       </div>

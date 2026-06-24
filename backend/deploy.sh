@@ -20,14 +20,14 @@ echo "Using Project DB: $PROJECT_ID"
 # gcloud services enable run.googleapis.com cloudscheduler.googleapis.com artifactregistry.googleapis.com
 
 # 2. Create Artifact Registry if not exists
-if ! gcloud artifacts repositories describe $REPO_NAME --location=$REGION; then
-    gcloud artifacts repositories create $REPO_NAME --repository-format=docker --location=$REGION --description="Docker repository for FAANG app"
+if ! gcloud artifacts repositories describe $REPO_NAME --location=$REGION --project=$PROJECT_ID; then
+    gcloud artifacts repositories create $REPO_NAME --repository-format=docker --location=$REGION --description="Docker repository for FAANG app" --project=$PROJECT_ID
 fi
 
 # 3. Build and Push Image
 echo "Building and Pushing Docker Image..."
 # Build from 'backend' directory context (where Dockerfile is)
-gcloud builds submit --tag $IMAGE_URI .
+gcloud builds submit --tag $IMAGE_URI . --project=$PROJECT_ID
 
 # 4. Deploy API Service
 echo "Deploying API Service..."
@@ -37,7 +37,8 @@ gcloud run deploy $SERVICE_NAME \
     --region $REGION \
     --allow-unauthenticated \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,DATASET=faang_dataset,GOLD_TABLE=gold,OPENAI_API_KEY=$OPENAI_API_KEY,NEWS_API_KEY=$NEWS_API_KEY \
-    --memory 512Mi
+    --memory 512Mi \
+    --project=$PROJECT_ID
 
 # 5. Deploy ETL Jobs
 echo "Deploying ETL Jobs..."
@@ -50,7 +51,8 @@ gcloud run jobs deploy bronze-etl-job \
     --args etl/bronze_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_DATASET=faang_dataset,BRONZE_TABLE=bronze \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 # Silver ETL
 gcloud run jobs deploy silver-etl-job \
@@ -60,7 +62,8 @@ gcloud run jobs deploy silver-etl-job \
     --args etl/silver_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_DATASET=faang_dataset,BRONZE_TABLE=bronze,SILVER_TABLE=silver,LOG_LEVEL=INFO \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 # Gold ETL
 gcloud run jobs deploy gold-etl-job \
@@ -70,7 +73,8 @@ gcloud run jobs deploy gold-etl-job \
     --args etl/gold_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,DATASET=faang_dataset,SILVER_TABLE=silver,GOLD_TABLE=gold \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 # Crypto ETL
 gcloud run jobs deploy crypto-etl-job \
@@ -80,7 +84,8 @@ gcloud run jobs deploy crypto-etl-job \
     --args etl/bronze_crypto_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_DATASET=faang_dataset,BRONZE_TABLE=bronze \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 # FRED Economic ETL
 gcloud run jobs deploy fred-etl-job \
@@ -90,7 +95,8 @@ gcloud run jobs deploy fred-etl-job \
     --args etl/bronze_fred_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_DATASET=faang_dataset,FRED_TABLE=fred_economic_data,FRED_API_KEY=$FRED_API_KEY \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 
 # Fundamentals ETL
@@ -101,7 +107,8 @@ gcloud run jobs deploy fundamentals-etl-job \
     --args etl/fundamentals_etl.py \
     --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_DATASET=faang_dataset \
     --max-retries 1 \
-    --task-timeout 300s
+    --task-timeout 300s \
+    --project=$PROJECT_ID
 
 
 # 6. Schedule Jobs (Cloud Scheduler)
@@ -120,7 +127,7 @@ create_scheduler() {
     URI="https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT_ID/jobs/$JOB_NAME:run"
     
     # Fetch Project Number to construct default Compute SA email
-    PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)")
+    PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)" --project=$PROJECT_ID)
     SA_EMAIL="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
     
     echo "Using Service Account for Scheduler: $SA_EMAIL"
@@ -135,6 +142,7 @@ create_scheduler() {
         --http-method=POST \
         --oauth-service-account-email="$SA_EMAIL" \
         --attempt-deadline=320s \
+        --project=$PROJECT_ID \
         --quiet || \
     gcloud scheduler jobs update http $SCHEDULER_NAME \
         --location $REGION \
@@ -144,6 +152,7 @@ create_scheduler() {
         --http-method=POST \
         --oauth-service-account-email="$SA_EMAIL" \
         --attempt-deadline=320s \
+        --project=$PROJECT_ID \
         --quiet
 }
 

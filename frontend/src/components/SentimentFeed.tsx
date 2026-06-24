@@ -26,7 +26,7 @@ export const SentimentFeed = ({ ticker = "AAPL" }) => {
   }, [effectiveTicker, ticker]);
 
   return (
-    <div className="flex flex-col h-full gap-2 min-h-0">
+    <div className="flex flex-col gap-2">
       {/* Header with Gradient Background */}
       <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-slate-900 dark:via-slate-900 dark:to-purple-950 p-3 rounded-2xl border border-purple-100 dark:border-purple-900/30 shadow-sm flex-shrink-0">
         <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
@@ -45,12 +45,12 @@ export const SentimentFeed = ({ ticker = "AAPL" }) => {
 
       {loading ? (
         <div className="animate-pulse space-y-3">
-          {[1, 2, 3].map(i => <div key={i} className="h-20 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/5" />)}
+          {[1, 2].map(i => <div key={i} className="h-20 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/5" />)}
         </div>
       ) : (
-        <div className="flex-1 overflow-auto flex flex-col gap-2 pr-1 min-h-0 scrollbar-hide">
+        <div className="flex flex-col gap-1.5 pr-1">
           {/* AI Consensus Card */}
-          <div className="bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-500/10 dark:to-purple-500/10 border border-blue-200 dark:border-white/10 p-2.5 rounded-2xl backdrop-blur-md relative overflow-hidden group shadow-sm flex-shrink-0 mb-3">
+          <div className="bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-500/10 dark:to-purple-500/10 border border-blue-200 dark:border-white/10 p-2.5 rounded-2xl backdrop-blur-md relative overflow-hidden group shadow-sm flex-shrink-0 mb-2">
             <div className="absolute inset-0 bg-blue-50 dark:bg-blue-500/5 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/10 transition-colors" />
             <div className="relative flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 mb-0.5">
@@ -59,17 +59,17 @@ export const SentimentFeed = ({ ticker = "AAPL" }) => {
                 </div>
                 <h3 className="text-[10px] font-black uppercase tracking-wider">AI Consensus</h3>
               </div>
-              <p className="text-gray-700 dark:text-slate-200 italic text-[10px] leading-snug font-medium whitespace-pre-line line-clamp-4 md:line-clamp-none hover:line-clamp-none transition-all">
+              <p className="text-gray-700 dark:text-slate-200 italic text-[10px] leading-snug font-medium whitespace-pre-line line-clamp-3 hover:line-clamp-none transition-all">
                 "{error ? <span className="text-rose-400">{error}</span> : data?.sentiment_summary}"
               </p>
             </div>
           </div>
 
           {/* Article List */}
-          <div className="grid gap-2">
+          <div className="grid gap-1.5">
             {data?.articles?.filter((article: any, index: number, self: any[]) =>
               index === self.findIndex((a: any) => a.title === article.title)
-            ).map((article: any, i: number) => {
+            ).slice(0, 2).map((article: any, i: number) => {
               const dateStr = article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
               const timeStr = article.publishedAt ? new Date(article.publishedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
 

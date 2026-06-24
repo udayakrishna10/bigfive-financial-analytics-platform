@@ -105,6 +105,7 @@ def ensure_fred_table():
 def get_last_observation_date(series_id: str) -> str:
     """Get the last observation date for a series."""
     try:
+        logger.info(f"Querying BQ for last date of {series_id}")
         query = f"""
             SELECT MAX(observation_date) as last_date
             FROM `{table_ref}`
@@ -115,8 +116,12 @@ def get_last_observation_date(series_id: str) -> str:
                 bigquery.ScalarQueryParameter("series_id", "STRING", series_id)
             ]
         )
-        result = client.query(query, job_config=job_config).to_dataframe()
-        last_date = result["last_date"].iloc[0]
+        logger.info(f"Executing query for {series_id}")
+        query_job = client.query(query, job_config=job_config)
+        rows = list(query_job.result())
+        logger.info(f"Query executed for {series_id}")
+        
+        last_date = rows[0].last_date if rows else None
         
         if pd.isna(last_date):
             # First run - get last 5 years
@@ -144,7 +149,9 @@ def fetch_fred_series(series_id: str, series_info: dict, start_date: str):
             "sort_order": "asc"
         }
         
+        logger.info(f"Making HTTP request to FRED for {series_id}")
         response = requests.get(FRED_BASE_URL, params=params, timeout=30)
+        logger.info(f"HTTP request returned {response.status_code}")
         response.raise_for_status()
         data = response.json()
         
@@ -181,61 +188,49 @@ def fetch_fred_series(series_id: str, series_info: dict, start_date: str):
         logger.error(f"Failed to fetch {series_id}: {e}")
         return pd.DataFrame()
 
-def deduplicate_against_bq(df: pd.DataFrame) -> pd.DataFrame:
-    """Remove rows already in BigQuery."""
-    if df.empty:
-        return df
+def upsert_to_bq(df: pd.DataFrame) -> None:
+    """Upsert FRED data into BigQuery using DELETE + INSERT.
     
-    series_ids = df["series_id"].unique().tolist()
-    min_date = df["observation_date"].min().date()
-    
-    query = f"""
-        SELECT series_id, observation_date
-        FROM `{table_ref}`
-        WHERE series_id IN UNNEST(@series_ids)
-          AND observation_date >= @min_date
+    FRED frequently revises historical values (CPI, GDP, Unemployment, etc.).
+    The old anti-join approach silently dropped revisions because the date
+    already existed in BQ. This approach deletes any overlapping rows first,
+    then appends the fresh (potentially revised) data — guaranteeing accuracy.
     """
-    job_config = bigquery.QueryJobConfig(
-        query_parameters=[
-            bigquery.ArrayQueryParameter("series_ids", "STRING", series_ids),
-            bigquery.ScalarQueryParameter("min_date", "DATE", min_date),
-        ]
-    )
-    
-    try:
-        existing = client.query(query, job_config=job_config).to_dataframe()
-        if not existing.empty:
-            existing["observation_date"] = pd.to_datetime(existing["observation_date"])
-            before = len(df)
-            
-            # Anti-join
-            df = df.merge(
-                existing,
-                on=["series_id", "observation_date"],
-                how="left",
-                indicator=True
-            )
-            df = df[df["_merge"] == "left_only"].drop(columns=["_merge"])
-            
-            logger.info(f"Removed {before - len(df)} duplicates")
-    except Exception as e:
-        logger.warning(f"Could not deduplicate: {e}")
-    
-    return df
-
-def load_to_bigquery(df: pd.DataFrame):
-    """Load DataFrame to BigQuery."""
     if df.empty:
-        logger.info("No new data to load")
+        logger.info("No new FRED data to load")
         return
-    
-    # Ensure correct column order and types
+
+    series_ids = df["series_id"].unique().tolist()
+
+    # Step 1: Delete overlapping rows per-series so revisions can be cleanly inserted
+    # We must do this PER SERIES. Doing it globally deletes all daily records (e.g. DFF)
+    # when another series is quarterly (e.g. GDP).
+    for sid in series_ids:
+        min_date = df[df["series_id"] == sid]["observation_date"].min().date()
+        delete_query = f"""
+            DELETE FROM `{table_ref}`
+            WHERE series_id = @sid
+              AND observation_date >= @min_date
+        """
+        job_config = bigquery.QueryJobConfig(
+            query_parameters=[
+                bigquery.ScalarQueryParameter("sid", "STRING", sid),
+                bigquery.ScalarQueryParameter("min_date", "DATE", min_date),
+            ]
+        )
+        try:
+            logger.info(f"Deleting stale rows from {table_ref} for {sid} >= {min_date}")
+            client.query(delete_query, job_config=job_config).result()
+        except Exception as e:
+            logger.warning(f"Could not delete overlapping rows for {sid}: {e}")
+
+    # Step 2: Append fresh data (includes any FRED revisions)
     df = df[[
         "series_id", "series_name", "observation_date",
         "value", "frequency", "units", "ingested_at"
     ]]
-    
-    job_config = bigquery.LoadJobConfig(
+
+    load_job_config = bigquery.LoadJobConfig(
         write_disposition="WRITE_APPEND",
         schema=[
             bigquery.SchemaField("series_id", "STRING", mode="REQUIRED"),
@@ -247,10 +242,10 @@ def load_to_bigquery(df: pd.DataFrame):
             bigquery.SchemaField("ingested_at", "TIMESTAMP", mode="REQUIRED"),
         ]
     )
-    
-    job = client.load_table_from_dataframe(df, table_ref, job_config=job_config)
+
+    job = client.load_table_from_dataframe(df, table_ref, job_config=load_job_config)
     job.result()
-    logger.info(f"Loaded {len(df)} rows to {table_ref}")
+    logger.info(f"Upserted {len(df)} rows into {table_ref}")
 
 # ===========================
 # MAIN
@@ -271,11 +266,10 @@ def main():
         if not df.empty:
             all_data.append(df)
     
-    # Combine and load
+    # Combine and upsert (DELETE + INSERT ensures FRED revisions are applied)
     if all_data:
         combined_df = pd.concat(all_data, ignore_index=True)
-        combined_df = deduplicate_against_bq(combined_df)
-        load_to_bigquery(combined_df)
+        upsert_to_bq(combined_df)
     else:
         logger.info("No FRED data to load")
     
