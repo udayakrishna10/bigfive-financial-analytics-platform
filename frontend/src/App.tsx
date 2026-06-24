@@ -70,8 +70,12 @@ export default function App() {
           </header>
 
           {/* Scrollable Content Area */}
-          <div className="flex-1 overflow-y-auto p-4 pb-32 md:p-5 md:pb-16 custom-scrollbar">
-            <div className="max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-2 duration-500">
+          <div className={`flex-1 p-4 pb-32 md:p-5 md:pb-16 overflow-y-auto custom-scrollbar ${
+            activeTab === 'dashboard' ? 'lg:overflow-hidden lg:h-[calc(100vh-135px)] lg:pb-5' : ''
+          }`}>
+            <div className={`max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-2 duration-500 ${
+              activeTab === 'dashboard' ? 'lg:h-full lg:flex lg:flex-col' : ''
+            }`}>
               {renderContent()}
             </div>
           </div>

@@ -68,7 +68,7 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
   const cryptoStocks = stocks.filter(s => ['BTC', 'ETH'].includes(s.ticker));
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-auto lg:h-[calc(100vh-80px)] lg:overflow-hidden pb-2">
+    <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-full lg:overflow-hidden pb-2">
       {/* Tech Stocks Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 p-4 rounded-2xl border border-blue-100 dark:border-blue-900/30 shadow-lg flex-shrink-0">
         <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '24px 24px' }}></div>
@@ -163,7 +163,7 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
       </div>
 
       {/* Bottom Row - Takes remaining height on desktop, flows naturally on mobile */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 lg:min-h-0 overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 lg:h-full lg:min-h-0 overflow-hidden">
 
         {/* Crypto Column (Col Span 3) */}
         <div className="lg:col-span-3 flex flex-col gap-3 h-full">
