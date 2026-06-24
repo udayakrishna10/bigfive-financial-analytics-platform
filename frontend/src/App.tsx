@@ -57,7 +57,6 @@ export default function App() {
 
             {/* Branding - Responsive handling */}
             <div className="flex-1 flex items-center">
-              <h1 className="font-black tracking-tighter text-xl sm:text-2xl text-gray-900 dark:text-white">BigFive</h1>
             </div>
 
             <div className="flex items-center gap-3">

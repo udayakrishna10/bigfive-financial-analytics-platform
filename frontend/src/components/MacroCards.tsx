@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Info, Globe, Loader2 } from 'lucide-react';
+import { Globe, Loader2 } from 'lucide-react';
 import { API_CONFIG } from '../config';
 
 interface HistoryPoint {
@@ -101,12 +101,7 @@ export function MacroCards() {
                                 key={indicator.series_id}
                                 className="relative bg-white dark:bg-slate-800/50 rounded-xl p-1.5 border border-gray-200 dark:border-slate-700/50 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300 hover:shadow-sm hover:shadow-emerald-500/10 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center overflow-hidden aspect-square w-full z-10"
                             >
-                                <div className="absolute top-1 right-1 group/tooltip z-20">
-                                    <Info className="w-2 h-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-help" />
-                                    <div className="absolute right-0 bottom-full mb-1.5 w-32 p-1.5 bg-gray-900 text-white text-[8px] rounded shadow-xl opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none z-50 text-center whitespace-normal leading-tight">
-                                        {indicator.series_name} ({indicator.units})
-                                    </div>
-                                </div>
+
 
                                 {/* Label */}
                                 <div className="text-[8px] sm:text-[9px] font-black text-gray-500 dark:text-slate-400 truncate leading-none w-full px-1 mt-1">
