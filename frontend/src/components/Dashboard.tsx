@@ -95,23 +95,23 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                   className={`bg-white dark:bg-slate-800/50 border border-gray-200 dark:border-slate-700/50 p-2.5 rounded-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 flex flex-col justify-between h-[100px] overflow-hidden relative ${livePoint ? 'ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5' : ''}`}
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
-                  {/* Top Row: Logo, Ticker, Price, Return */}
-                  <div className="relative flex justify-between items-center z-10 w-full mb-1">
+                  {/* Top Row: Logo, Ticker, Return Badge */}
+                  <div className="relative flex justify-between items-center z-10 w-full mb-0.5">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      {getLogo(s.ticker) && <img src={getLogo(s.ticker) || ""} alt={s.ticker} className="w-4 h-4 object-contain" />}
+                      {getLogo(s.ticker) && <img src={getLogo(s.ticker) || ""} alt="" className="w-4 h-4 object-contain shrink-0" />}
                       <span className="text-gray-900 dark:text-white text-xs font-black uppercase tracking-tight">{s.ticker}</span>
                       {livePoint && (
                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shrink-0" title="LIVE" />
                       )}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-black text-gray-900 dark:text-white font-mono">
-                        ${typeof displayPrice === 'number' ? displayPrice.toFixed(2) : '0.00'}
-                      </span>
-                      <span className={`text-[10px] font-black font-mono px-1 py-0.5 rounded ${displayReturn >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
-                        {displayReturn >= 0 ? '+' : ''}{displayReturn.toFixed(2)}%
-                      </span>
-                    </div>
+                    <span className={`text-[9px] font-black font-mono px-1 py-0.5 rounded shrink-0 ${displayReturn >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
+                      {displayReturn >= 0 ? '+' : ''}{displayReturn.toFixed(1)}%
+                    </span>
+                  </div>
+
+                  {/* Middle Row: Price */}
+                  <div className="text-sm font-black text-gray-900 dark:text-white font-mono z-10 text-left w-full leading-none mb-1">
+                    ${typeof displayPrice === 'number' ? displayPrice.toFixed(2) : '0.00'}
                   </div>
 
                   {/* Sparkline Mini Chart in the center */}

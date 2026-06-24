@@ -88,7 +88,7 @@ export function MacroCards() {
                     <Loader2 className="animate-spin text-emerald-500" size={20} />
                 </div>
             ) : (
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pr-1">
+                <div className="grid grid-cols-3 gap-1.5 pr-1">
                     {indicators.map((indicator) => {
                         const change = indicator.change_pct || 0;
                         const isPositive = change > 0;
@@ -99,27 +99,28 @@ export function MacroCards() {
                         return (
                             <div
                                 key={indicator.series_id}
-                                className="relative bg-white dark:bg-slate-800/50 rounded-xl p-1.5 border border-gray-200 dark:border-slate-700/50 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300 hover:shadow-sm hover:shadow-emerald-500/10 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center overflow-hidden aspect-square w-full z-10"
+                                className="relative bg-white dark:bg-slate-800/50 rounded-xl p-1 border border-gray-200 dark:border-slate-700/50 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300 hover:shadow-sm hover:shadow-emerald-500/10 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center overflow-hidden h-[54px] w-full z-10"
                             >
-
-
                                 {/* Label */}
                                 <div className="text-[8px] sm:text-[9px] font-black text-gray-500 dark:text-slate-400 truncate leading-none w-full px-1 mt-1">
                                     {label}
                                 </div>
 
-                                {/* Value */}
-                                <div className="text-[10px] sm:text-xs font-black text-gray-900 dark:text-white leading-none font-mono w-full truncate">
-                                    {displayVal}
-                                </div>
+                                {/* Value and Change Badge Row */}
+                                <div className="flex justify-between items-center w-full px-1 pb-1 gap-1">
+                                    {/* Value */}
+                                    <div className="text-[10px] sm:text-xs font-black text-gray-900 dark:text-white leading-none font-mono truncate">
+                                        {displayVal}
+                                    </div>
 
-                                {/* Change Badge */}
-                                <div className={`flex items-center justify-center px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-bold font-mono leading-none mb-1 max-w-full truncate
-                                    ${isPositive ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' :
-                                      isNegative ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' :
-                                      'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}
-                                >
-                                    <span>{change !== 0 ? `${isPositive ? '+' : ''}${change.toFixed(2)}%` : '0.00%'}</span>
+                                    {/* Change Badge */}
+                                    <div className={`flex items-center justify-center px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-bold font-mono leading-none truncate shrink-0
+                                        ${isPositive ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' :
+                                          isNegative ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' :
+                                          'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}
+                                    >
+                                        <span>{change !== 0 ? `${isPositive ? '+' : ''}${change.toFixed(2)}%` : '0.00%'}</span>
+                                    </div>
                                 </div>
                             </div>
                         );
