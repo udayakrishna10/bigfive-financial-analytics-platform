@@ -75,7 +75,7 @@ export function MacroCards() {
                         <div className="p-1 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
                             <Globe className="text-emerald-500 dark:text-emerald-400" size={14} />
                         </div>
-                        <h2 className="text-sm font-black bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">Macro Trends</h2>
+                        <h2 className="text-sm font-black bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">Economic Indicators</h2>
                     </div>
                     <span className="text-[9px] text-gray-600 dark:text-slate-400 font-mono font-bold border border-gray-200 dark:border-slate-700 px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-800">
                         FRED
