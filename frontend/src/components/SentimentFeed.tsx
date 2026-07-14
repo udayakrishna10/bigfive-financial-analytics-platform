@@ -69,7 +69,7 @@ export const SentimentFeed = ({ ticker = "AAPL" }) => {
           <div className="flex-1 overflow-y-auto scrollbar-hide flex flex-col gap-1.5">
             {data?.articles?.filter((article: any, index: number, self: any[]) =>
               index === self.findIndex((a: any) => a.title === article.title)
-            ).slice(0, 3).map((article: any, i: number) => {
+            ).slice(0, 6).map((article: any, i: number) => {
               const dateStr = article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
               const timeStr = article.publishedAt ? new Date(article.publishedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
 
