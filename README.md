@@ -5,7 +5,7 @@
 
 
 ## Project Summary
-An end-to-end data engineering and analytics platform providing real-time market intelligence for the "Big Five" tech giants and cryptocurrancies. The project focuses on high-integrity data pipelines and cost-optimized cloud architecture, transitioning from a heavy Kubernetes (GKE) environment to a 98.5% cost-efficient Serverless stack.
+An end-to-end data engineering and analytics platform providing real-time market intelligence for the "Big Five" tech giants and cryptocurrancies. The project focuses on high-integrity data pipelines and cost-optimized cloud architecture, transitioning from a heavy Kubernetes (GKE) environment to an approx 85% cost-efficient Serverless stack.
 
 ### Key Engineering Impact
 
@@ -26,14 +26,14 @@ The project evolved through two distinct architectural phases to achieve optimal
 | **Compute** | GKE Autopilot (Always-On) | Cloud Run Jobs (Scale-to-Zero) | Serverless + GenAI Analysis |
 | **Orchestration** | Apache Airflow (Cloud Composer) | Native Cloud Scheduler | Multi-Asset Scheduled Orchestration |
 | **Data Strategy** | Monolithic BigQuery Storage | BigQuery + GCS "Intelligence Sink" | Multi-Asset Integration (Stocks/Crypto/Macro) |
-| **Operational Cost** | High (~$70/month idle fees) | ~$1/month (98.5% reduction) | Usage-Based Costing |
+| **Operational Cost** | High (~$70/month idle fees) | ~$10/month (approx 85% reduction) | Usage-Based Costing |
 | **CI/CD Pipeline** | Manual / Cloud Build | GitHub Actions (Automated) | Pull Request + Automated Deploy |
 | **Maintenance** | Cluster & Node Management | Zero-Ops (Managed Serverless) | Automated Data Quality Logic |
 | **Best Use Case** | Continuous Streaming / High Traffic | Daily Post-Market Batch Processing | Automated Insights |
 
 
 ### Impact Metrics
-*   **98.5% Cost Reduction**: From ~$70/mo (GKE) to ~$1/mo (Cloud Run).
+*   **Approx 85% Cost Reduction**: From ~$70/mo (GKE) to ~$10/mo (Cloud Run).
 *   **Zero-Ops Managed**: Fully automated, decoupled serverless architecture.
 
 ## Architecture: The "Low-Cost" Serverless Evolution

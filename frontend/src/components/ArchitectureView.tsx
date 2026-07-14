@@ -111,7 +111,7 @@ export const ArchitectureView = () => {
                                 <td className="p-3 text-red-700 dark:text-red-300 font-semibold bg-red-500/5 dark:bg-red-900/10">High (~$70/month idle fees)</td>
                                 <td className="p-3 text-emerald-700 dark:text-emerald-200 font-medium bg-emerald-500/5 relative">
                                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 to-emerald-600" />
-                                    ~$1/month (98.5% reduction)
+                                    ~$10/month (approx 85% reduction)
                                 </td>
                                 <td className="p-3 text-blue-700 dark:text-blue-200 font-bold bg-blue-500/5 relative">
                                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 to-blue-600" />
@@ -175,8 +175,8 @@ export const ArchitectureView = () => {
                     <div className="relative flex items-center gap-3">
                         <div className="flex-1 text-center">
                             <h4 className="text-emerald-100 font-bold uppercase tracking-widest text-[10px] mb-0.5">Impact Metric</h4>
-                            <h3 className="text-lg font-black text-white tracking-tight mb-0.5">98.5% Cost Reduction</h3>
-                            <p className="text-[10px] text-emerald-100 leading-tight">From $70/mo (GKE) to ~$1/mo (Cloud Run).</p>
+                            <h3 className="text-lg font-black text-white tracking-tight mb-0.5">Approx 85% Cost Reduction</h3>
+                            <p className="text-[10px] text-emerald-100 leading-tight">From $70/mo (GKE) to ~$10/mo (Cloud Run).</p>
                         </div>
                         <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-md">
                             <DollarSign size={16} className="text-white" />
