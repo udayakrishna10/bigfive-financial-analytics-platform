@@ -93,7 +93,7 @@ export default function App() {
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-400/20 to-indigo-500/40" />
             <p className="text-[8.5px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.2em] sm:tracking-[0.5em] flex items-center gap-1.5 sm:gap-3 whitespace-nowrap">
               Designed & Built by
-              <a href="https://www.linkedin.com/in/udayakrishnakaranam10" target="_blank" rel="noreferrer" className="text-white dark:text-white font-black transition-all hover:text-gray-200">
+              <a href="https://www.linkedin.com/in/udayakrishnakaranam10" target="_blank" rel="noreferrer" className="text-black dark:text-white font-black transition-all hover:text-slate-700 dark:hover:text-gray-200">
                 Udaya Krishna Karanam
               </a>
             </p>
