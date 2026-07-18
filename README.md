@@ -1,5 +1,5 @@
 # BigFive: Scalable Financial Analytics Platform
-**Nov 2025 – Feb 2026**
+**Jan 2025 – Mar 2026**
 
 ### Live @ https://bigfivebyuk.netlify.app
 
