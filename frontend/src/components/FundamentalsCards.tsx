@@ -256,12 +256,9 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     return (
         <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
             <div className="flex justify-between items-center mb-4">
-                <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500" />
-                    <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
-                        {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
-                    </h2>
-                </div>
+                <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+                    {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
+                </h2>
                 <div className="text-xs font-mono font-bold text-ocean-700 dark:text-cream-300 bg-cream-200/80 dark:bg-ocean-800/80 px-2.5 py-1 rounded-lg border border-cream-300 dark:border-ocean-700 flex items-center gap-1.5">
                     <BarChart3 size={14} className="text-coral-500" /> LIVE BIGQUERY
                 </div>

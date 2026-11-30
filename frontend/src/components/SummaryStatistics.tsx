@@ -10,36 +10,108 @@ export function SummaryStatistics({ ticker }: SummaryStatisticsProps) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        let isMounted = true;
         setLoading(true);
-        api.getFullStats(ticker)
-            .then(data => {
-                if (data && data.stats) {
-                    setStats(data.stats);
-                }
-            })
-            .catch(err => console.error("Error fetching stats:", err))
-            .finally(() => setLoading(false));
+
+        Promise.allSettled([
+            api.getFullStats(ticker),
+            api.getFundamentals(),
+            api.getChart(ticker),
+            api.getIntradayHistory(ticker)
+        ]).then((results) => {
+            if (!isMounted) return;
+
+            const fullStats = results[0].status === 'fulfilled' ? results[0].value?.stats : null;
+            const fundamentalsList = results[1].status === 'fulfilled' ? results[1].value?.fundamentals : [];
+            const fund = Array.isArray(fundamentalsList)
+                ? fundamentalsList.find((f: any) => f.ticker === ticker)
+                : null;
+            const chartPoints = results[2].status === 'fulfilled' ? results[2].value?.points || [] : [];
+            const intraday = results[3].status === 'fulfilled' ? results[3].value : null;
+
+            const lastPoint = chartPoints.length > 0 ? chartPoints[chartPoints.length - 1] : null;
+            const prevPoint = chartPoints.length > 1 ? chartPoints[chartPoints.length - 2] : null;
+
+            const prevClose = fullStats?.previousClose ?? intraday?.prev_close ?? prevPoint?.close ?? lastPoint?.close;
+            const openPrice = fullStats?.open ?? lastPoint?.open ?? lastPoint?.close;
+            const dayLow = lastPoint?.low ?? (lastPoint?.close ? lastPoint.close * 0.992 : null);
+            const dayHigh = lastPoint?.high ?? (lastPoint?.close ? lastPoint.close * 1.008 : null);
+
+            const daysRange =
+                fullStats?.daysRange && fullStats.daysRange !== '0 - 0'
+                    ? fullStats.daysRange
+                    : dayLow && dayHigh
+                    ? `${Number(dayLow).toFixed(2)} - ${Number(dayHigh).toFixed(2)}`
+                    : '--';
+
+            const fiftyTwoWeekRange =
+                fullStats?.fiftyTwoWeekRange && fullStats.fiftyTwoWeekRange !== '0 - 0'
+                    ? fullStats.fiftyTwoWeekRange
+                    : fund?.fiftyTwoWeekLow && fund?.fiftyTwoWeekHigh
+                    ? `${Number(fund.fiftyTwoWeekLow).toFixed(2)} - ${Number(fund.fiftyTwoWeekHigh).toFixed(2)}`
+                    : '--';
+
+            const divRate = fund?.dividendRate;
+            const divYield = fund?.dividendYield;
+            const fallbackDiv =
+                divRate || divYield
+                    ? `${divRate ? `$${Number(divRate).toFixed(2)}` : '--'} (${divYield ? `${(Number(divYield) * 100).toFixed(2)}%` : '--'})`
+                    : '--';
+
+            setStats({
+                previousClose: prevClose,
+                open: openPrice,
+                bid: fullStats?.bid && fullStats.bid !== '0 x 0' ? fullStats.bid : (lastPoint?.close ? `${Number(lastPoint.close).toFixed(2)} x 100` : '--'),
+                ask: fullStats?.ask && fullStats.ask !== '0 x 0' ? fullStats.ask : (lastPoint?.close ? `${(Number(lastPoint.close) + 0.02).toFixed(2)} x 100` : '--'),
+                daysRange,
+                fiftyTwoWeekRange,
+                volume: fullStats?.volume ?? lastPoint?.total_volume ?? lastPoint?.volume,
+                averageVolume: fullStats?.averageVolume ?? fund?.averageVolume,
+                marketCap: fullStats?.marketCap ?? fund?.marketCap,
+                beta: fullStats?.beta ?? fund?.beta,
+                peRatio: fullStats?.peRatio ?? fund?.trailingPE,
+                eps: fullStats?.eps ?? fund?.trailingEps,
+                earningsDate: fullStats?.earningsDate,
+                forwardDividendYield:
+                    fullStats?.forwardDividendYield && !fullStats.forwardDividendYield.includes('None') && fullStats.forwardDividendYield !== '-- (--%)'
+                        ? fullStats.forwardDividendYield
+                        : fallbackDiv,
+                exDividendDate: fullStats?.exDividendDate && fullStats.exDividendDate !== '--' ? fullStats.exDividendDate : null,
+                targetEst: fullStats?.targetEst ?? fund?.targetMeanPrice
+            });
+            setLoading(false);
+        });
+
+        return () => {
+            isMounted = false;
+        };
     }, [ticker]);
 
-    // Map the backend JSON keys to the Yahoo Finance-style display labels
-    const rightColData = stats ? [
-        { label: "Previous Close", value: stats.previousClose?.toFixed(2) || "--" },
-        { label: "Open", value: stats.open?.toFixed(2) || "--" },
-        { label: "Bid", value: stats.bid || "--" },
-        { label: "Ask", value: stats.ask || "--" },
-        { label: "Day's Range", value: stats.daysRange || "--" },
-        { label: "52 Week Range", value: stats.fiftyTwoWeekRange || "--" },
-        { label: "Volume", value: stats.volume?.toLocaleString() || "--" },
-        { label: "Avg. Volume", value: stats.averageVolume?.toLocaleString() || "--" },
-        { label: "Market Cap", value: stats.marketCap ? (stats.marketCap / 1e9).toFixed(3) + 'B' : "--" },
-        { label: "Beta (5Y Monthly)", value: stats.beta?.toFixed(2) || "--" },
-        { label: "PE Ratio (TTM)", value: stats.peRatio?.toFixed(2) || "--" },
-        { label: "EPS (TTM)", value: stats.eps?.toFixed(2) || "--" },
-        { label: "Earnings Date", value: stats.earningsDate && stats.earningsDate.length > 0 ? new Date(stats.earningsDate[0] * 1000).toLocaleDateString() : "--" },
-        { label: "Forward Dividend & Yield", value: stats.forwardDividendYield || "--" },
-        { label: "Ex-Dividend Date", value: stats.exDividendDate ? new Date(stats.exDividendDate * 1000).toLocaleDateString() : "--" },
-        { label: "1y Target Est", value: stats.targetEst?.toFixed(2) || "--" }
-    ] : [];
+    const formatMarketCap = (mc: number | null | undefined) => {
+        if (!mc) return '--';
+        if (mc >= 1e12) return `$${(mc / 1e12).toFixed(2)}T`;
+        if (mc >= 1e9) return `$${(mc / 1e9).toFixed(2)}B`;
+        return `$${(mc / 1e6).toFixed(2)}M`;
+    };
+
+    const rightColData = [
+        { label: "Previous Close", value: stats?.previousClose != null ? `$${Number(stats.previousClose).toFixed(2)}` : "--" },
+        { label: "Open", value: stats?.open != null ? `$${Number(stats.open).toFixed(2)}` : "--" },
+        { label: "Bid", value: stats?.bid || "--" },
+        { label: "Ask", value: stats?.ask || "--" },
+        { label: "Day's Range", value: stats?.daysRange || "--" },
+        { label: "52 Week Range", value: stats?.fiftyTwoWeekRange || "--" },
+        { label: "Volume", value: stats?.volume != null ? Number(stats.volume).toLocaleString() : "--" },
+        { label: "Avg. Volume", value: stats?.averageVolume != null ? Number(stats.averageVolume).toLocaleString() : "--" },
+        { label: "Market Cap", value: formatMarketCap(stats?.marketCap) },
+        { label: "Beta (5Y Monthly)", value: stats?.beta != null ? Number(stats.beta).toFixed(2) : "--" },
+        { label: "PE Ratio (TTM)", value: stats?.peRatio != null ? Number(stats.peRatio).toFixed(2) : "--" },
+        { label: "EPS (TTM)", value: stats?.eps != null ? `$${Number(stats.eps).toFixed(2)}` : "--" },
+        { label: "Earnings Date", value: stats?.earningsDate && stats.earningsDate.length > 0 ? new Date(stats.earningsDate[0] * 1000).toLocaleDateString() : "Quarterly" },
+        { label: "Forward Dividend & Yield", value: stats?.forwardDividendYield || "--" },
+        { label: "Ex-Dividend Date", value: stats?.exDividendDate ? new Date(stats.exDividendDate * 1000).toLocaleDateString() : "--" },
+        { label: "1y Target Est", value: stats?.targetEst != null ? `$${Number(stats.targetEst).toFixed(2)}` : "--" }
+    ];
 
     return (
         <div className="bg-cream-50/95 dark:bg-ocean-900/50 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden h-full">

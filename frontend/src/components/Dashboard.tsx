@@ -75,10 +75,7 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
         <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-coral-500/10 blur-3xl pointer-events-none" />
         <div className="relative">
           <div className="flex justify-between items-center mb-2.5">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500" />
-              <h2 className="text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Tech Stocks</h2>
-            </div>
+            <h2 className="text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Tech Stocks</h2>
             {isLive && (
               <div className="flex items-center gap-1.5 px-2.5 py-0.5 bg-coral-500/10 dark:bg-coral-500/15 rounded-full border border-coral-500/25">
                 <Radio className="text-coral-500 animate-pulse" size={12} />

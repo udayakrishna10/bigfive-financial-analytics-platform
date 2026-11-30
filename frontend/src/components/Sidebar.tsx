@@ -41,8 +41,7 @@ export const Sidebar = ({ activeTab, setActiveTab, onClose }: SidebarProps) => {
         {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </button>
 
-      <div className={`px-4 py-6 mb-4 flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
-        <div className="w-2.5 h-7 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500 flex-shrink-0" />
+      <div className={`px-4 py-6 mb-4 flex items-center ${isCollapsed ? 'justify-center' : ''}`}>
         <h1 className={`font-black tracking-tighter bg-gradient-to-r from-ocean-900 via-ocean-700 to-coral-600 dark:from-cream-50 dark:via-ocean-200 dark:to-coral-400 bg-clip-text text-transparent transition-all ${isCollapsed ? 'text-xs' : 'text-3xl'}`}>
           BigFive
         </h1>

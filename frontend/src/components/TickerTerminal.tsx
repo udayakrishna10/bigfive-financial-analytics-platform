@@ -6,7 +6,6 @@ import { TrendingUp, TrendingDown, Radio } from 'lucide-react';
 import { getLogo } from '../helpers/logos';
 import { SummaryStatistics } from './SummaryStatistics';
 import { NewsList } from './NewsList';
-import { CommunityAnalysis } from './CommunityAnalysis';
 import { FundamentalsCards } from './FundamentalsCards';
 
 interface TickerTerminalProps {
@@ -165,13 +164,8 @@ export function TickerTerminal({ ticker, onTickerChange }: TickerTerminalProps) 
                 )}
 
                 {activeTab === 'News' && (
-                    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="xl:col-span-2">
-                            <CommunityAnalysis ticker={ticker} />
-                        </div>
-                        <div className="xl:col-span-1 h-[800px]">
-                            <NewsList ticker={ticker} />
-                        </div>
+                    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 h-[700px]">
+                        <NewsList ticker={ticker} />
                     </div>
                 )}
 

@@ -1881,10 +1881,27 @@ def get_full_stats(symbol: str):
             "targetEst": info.get("targetMeanPrice")
         }
 
+        normalized_news = []
+        for item in (news or [])[:8]:
+            content = item.get("content", item) if isinstance(item, dict) else {}
+            title = item.get("title") or content.get("title")
+            if not title:
+                continue
+            provider = content.get("provider", {}) if isinstance(content.get("provider"), dict) else {}
+            canonical = content.get("canonicalUrl", {}) if isinstance(content.get("canonicalUrl"), dict) else {}
+            normalized_news.append({
+                "uuid": item.get("uuid") or item.get("id") or content.get("id"),
+                "title": title,
+                "publisher": item.get("publisher") or provider.get("displayName") or "Yahoo Finance",
+                "link": item.get("link") or canonical.get("url") or "",
+                "providerPublishTime": item.get("providerPublishTime"),
+                "publishedAt": content.get("pubDate")
+            })
+
         return {
             "symbol": symbol,
             "stats": stats,
-            "news": news[:5] if news else []
+            "news": normalized_news
         }
     except Exception as e:
         return {"error": str(e)}
