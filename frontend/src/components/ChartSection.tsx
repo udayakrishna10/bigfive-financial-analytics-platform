@@ -9,9 +9,10 @@ import { FundamentalsCards } from './FundamentalsCards';
 interface ChartSectionProps {
   ticker?: string;
   onTickerChange?: (ticker: string) => void;
+  isEmbedded?: boolean;
 }
 
-export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectionProps) => {
+export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }: ChartSectionProps) => {
   const [internalTicker, setInternalTicker] = useState('AAPL');
   const ticker = propTicker || internalTicker;
 
@@ -337,20 +338,20 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
       return <svg key={`empty-dot-${index}`}></svg>;
     }
 
-    const color = isAbove ? '#10b981' : '#f43f5e'; // emerald or rose
+    const color = isAbove ? '#2274CD' : '#F96144'; // ocean blue or coral
 
     return (
       <svg x={cx - 6} y={cy - 6} width={12} height={12} overflow="visible" key={`live-dot-${index}`}>
         <circle cx="6" cy="6" r="4" fill={color} />
         <circle cx="6" cy="6" r="6" fill={color} className="animate-ping origin-center opacity-75" />
-        <circle cx="6" cy="6" r="1.5" fill="#fff" />
+        <circle cx="6" cy="6" r="1.5" fill="#FDFBF7" />
       </svg>
     );
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 border border-blue-100 dark:border-blue-900/30 p-4 md:p-5 rounded-2xl backdrop-blur-xl shadow-lg shadow-blue-500/5">
-      <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+    <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 border border-cream-300 dark:border-ocean-800/70 p-4 md:p-5 rounded-2xl backdrop-blur-xl shadow-lg shadow-ocean-900/5">
+      <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
       <div className="relative flex flex-col xl:flex-row justify-between items-start mb-5 gap-5">
 
         {/* Left Side: Branding + Time + Price */}
@@ -359,7 +360,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
           <div className="flex items-start md:items-center gap-3 shrink-0 min-w-0">
             {getLogo(ticker) && <img src={getLogo(ticker) || ""} alt={ticker} className="w-10 h-10 object-contain shrink-0 mt-1 sm:mt-0" />}
             <div className="flex flex-col min-w-0">
-              <h2 className="text-[16px] sm:text-lg font-black bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400 bg-clip-text text-transparent truncate">Market Momentum</h2>
+              <h2 className="text-[16px] sm:text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent truncate">Market Momentum</h2>
 
               {/* Time Range Selector */}
               <div className="flex gap-1.5 sm:gap-2 mt-1.5 sm:mt-2 overflow-x-auto pb-1 scrollbar-hide">
@@ -367,12 +368,12 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
                   <button
                     key={r}
                     onClick={() => setRange(r)}
-                    className={`px-2 sm:px-3 py-1 text-[9px] sm:text-[10px] font-bold rounded-lg transition-all border whitespace-nowrap flex items-center gap-1.5 ${range === r
-                      ? 'bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/20'
-                      : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border-gray-200 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700'
+                    className={`px-2.5 sm:px-3 py-1 text-[9px] sm:text-[10px] font-bold rounded-lg transition-all border whitespace-nowrap flex items-center gap-1.5 ${range === r
+                      ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 text-cream-50 border-coral-400/50 shadow-md shadow-ocean-600/20'
+                      : 'bg-cream-100 dark:bg-ocean-800/70 text-ocean-800 dark:text-cream-200 border-cream-300 dark:border-ocean-700 hover:border-coral-400/50 hover:bg-cream-200/70 dark:hover:bg-ocean-800'
                       }`}
                   >
-                    {r === '1D' && isLive && <Radio size={10} className="animate-pulse text-white" />}
+                    {r === '1D' && isLive && <Radio size={10} className="animate-pulse text-coral-300" />}
                     {r}
                   </button>
                 ))}
@@ -383,31 +384,30 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
           {/* Real-time Momentum Header (Price) */}
           <div className="flex flex-col items-start sm:items-end shrink-0 pl-1 sm:pl-0">
             <div className="flex items-baseline gap-2 sm:gap-3">
-              <span className={`text-2xl sm:text-3xl font-black ${(percentChangeForDisplay ?? 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+              <span className={`text-2xl sm:text-3xl font-black ${(percentChangeForDisplay ?? 0) >= 0 ? 'text-ocean-700 dark:text-ocean-300' : 'text-coral-600 dark:text-coral-400'}`}>
                 ${currentPrice?.toFixed(2) || realtimeData[ticker]?.price?.toFixed(2) || (points.length > 0 ? points[points.length - 1].close.toFixed(2) : '0.00')}
               </span>
               <div className="flex flex-col items-start">
-                <span className={`text-sm sm:text-lg font-black ${(percentChangeForDisplay ?? 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                <span className={`text-sm sm:text-lg font-black ${(percentChangeForDisplay ?? 0) >= 0 ? 'text-ocean-600 dark:text-ocean-300' : 'text-coral-600 dark:text-coral-400'}`}>
                   {(percentChangeForDisplay ?? 0) >= 0 ? '+' : ''}{(percentChangeForDisplay ?? 0).toFixed(2)}%
                 </span>
-                <span className="text-[8px] sm:text-[9px] text-gray-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
+                <span className="text-[8px] sm:text-[9px] text-ocean-700/70 dark:text-cream-300/70 font-semibold uppercase tracking-wider">
                   {comparisonText}
                 </span>
               </div>
             </div>
-            <span className="text-[9px] sm:text-[10px] text-gray-500 font-bold uppercase tracking-widest whitespace-nowrap mt-1">
+            <span className="text-[9px] sm:text-[10px] text-ocean-700/70 dark:text-cream-300/60 font-bold uppercase tracking-widest whitespace-nowrap mt-1">
               {(realtimeData[ticker] || isLive) ? 'Live Market Momentum' : 'Historical Snapshot'}
             </span>
           </div>
         </div>
 
-        {/* Right Side: Select & Toggles */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full xl:w-auto">
           {/* Indicator Toggles — some are hidden in 1D as they have no intraday data */}
-          <div className="flex items-center gap-2 p-1 bg-gray-100 dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700">
+          <div className="flex items-center gap-2 p-1 bg-cream-100 dark:bg-ocean-800/80 rounded-xl border border-cream-300 dark:border-ocean-700">
             <button
               onClick={() => setShowVolume(!showVolume)}
-              className={`p-2 rounded-md transition-all ${showVolume ? 'bg-white dark:bg-slate-700 text-blue-500 shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-slate-300'}`}
+              className={`p-2 rounded-lg transition-all ${showVolume ? 'bg-cream-50 dark:bg-ocean-700 text-ocean-600 dark:text-ocean-300 shadow-sm' : 'text-ocean-600/50 hover:text-ocean-800 dark:text-cream-300/50 dark:hover:text-cream-100'}`}
               title="Toggle Volume"
             >
               <BarChart2 size={16} />
@@ -416,14 +416,14 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
               <>
                 <button
                   onClick={() => setShowBB(!showBB)}
-                  className={`p-2 rounded-md transition-all ${showBB ? 'bg-white dark:bg-slate-700 text-purple-500 shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-slate-300'}`}
+                  className={`p-2 rounded-lg transition-all ${showBB ? 'bg-cream-50 dark:bg-ocean-700 text-coral-500 shadow-sm' : 'text-ocean-600/50 hover:text-ocean-800 dark:text-cream-300/50 dark:hover:text-cream-100'}`}
                   title="Toggle SMA 20 / SMA 50 + Bollinger Bands"
                 >
                   <Layers size={16} />
                 </button>
                 <button
                   onClick={() => setShowMACD(!showMACD)}
-                  className={`p-2 rounded-md transition-all ${showMACD ? 'bg-white dark:bg-slate-700 text-orange-500 shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-slate-300'}`}
+                  className={`p-2 rounded-lg transition-all ${showMACD ? 'bg-cream-50 dark:bg-ocean-700 text-coral-600 dark:text-coral-400 shadow-sm' : 'text-ocean-600/50 hover:text-ocean-800 dark:text-cream-300/50 dark:hover:text-cream-100'}`}
                   title="Toggle MACD"
                 >
                   <Activity size={16} />
@@ -432,47 +432,49 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
             )}
           </div>
 
-          <div className="flex gap-4 items-center w-full md:w-auto">
-            <select value={ticker} onChange={(e) => handleTickerChange(e.target.value)} className="bg-gray-100 dark:bg-slate-800 text-gray-900 dark:text-white rounded-lg px-4 py-2 outline-none text-sm w-full md:w-auto border border-gray-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500/20">
-              {["AAPL", "AMZN", "META", "NFLX", "GOOGL", "BTC", "ETH"].map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
+          {!isEmbedded && (
+            <div className="flex gap-4 items-center w-full md:w-auto">
+              <select value={ticker} onChange={(e) => handleTickerChange(e.target.value)} className="bg-cream-50 dark:bg-ocean-800 text-ocean-950 dark:text-cream-50 rounded-xl px-4 py-2 outline-none text-sm font-bold w-full md:w-auto border border-cream-300 dark:border-ocean-700 focus:ring-2 focus:ring-coral-500/30">
+                {["AAPL", "AMZN", "META", "NFLX", "GOOGL", "BTC", "ETH"].map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
 
-            {points.length > 0 && points[points.length - 1].rsi_14 && (
-              <div className="flex flex-col items-end min-w-[80px]">
-                <span className="text-[10px] text-gray-500 dark:text-slate-400 font-bold uppercase">RSI (14)</span>
-                <span className={`text-lg font-bold leading-none ${points[points.length - 1].rsi_14 > 70 ? 'text-rose-500' :
-                  points[points.length - 1].rsi_14 < 30 ? 'text-emerald-500' :
-                    'text-gray-900 dark:text-white'
-                  }`}>
-                  {points[points.length - 1].rsi_14.toFixed(1)}
-                </span>
-              </div>
-            )}
-          </div>
+              {points.length > 0 && points[points.length - 1].rsi_14 && (
+                <div className="flex flex-col items-end min-w-[80px]">
+                  <span className="text-[10px] text-ocean-700/70 dark:text-cream-300/70 font-bold uppercase">RSI (14)</span>
+                  <span className={`text-lg font-bold leading-none ${points[points.length - 1].rsi_14 > 70 ? 'text-coral-600 dark:text-coral-400' :
+                    points[points.length - 1].rsi_14 < 30 ? 'text-ocean-600 dark:text-ocean-300' :
+                      'text-ocean-950 dark:text-cream-50'
+                    }`}>
+                    {points[points.length - 1].rsi_14.toFixed(1)}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className={`flex flex-col gap-4 ${isEmbedded ? 'flex-1 min-h-[400px]' : ''}`}>
         {/* Main Price Chart */}
-        <div className={`transition-all duration-500 ${showMACD ? 'h-[350px]' : 'h-[500px]'}`}>
+        <div className={`transition-all duration-500 ${showMACD ? 'h-[350px]' : (isEmbedded ? 'h-full flex-1' : 'h-[500px]')}`}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={range === '1D' && referencePrice ? chartData : points} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} syncId="priceChart">
               <defs>
                 <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#2274CD" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#2274CD" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorPriceGreen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#2274CD" stopOpacity={0.32} />
+                  <stop offset="95%" stopColor="#2274CD" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorPriceRed" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#f43f5e" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#F96144" stopOpacity={0.32} />
+                  <stop offset="95%" stopColor="#F96144" stopOpacity={0} />
                 </linearGradient>
 
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} opacity={0.1} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#134686" vertical={false} opacity={0.12} />
 
               <XAxis
                 dataKey={range === '1D' ? 'timestamp' : 'trade_date'}
@@ -574,36 +576,36 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
                 />
               )}
 
-              {/* 1D: green fill above prev close, red fill below - matched to split line */}
+              {/* 1D: ocean blue fill above prev close, coral fill below - matched to split line */}
               {range === '1D' && referencePrice && chartData.length > 0 && (
                 <>
                   <Area
                     yAxisId="left" type="linear" dataKey="greenY"
-                    stroke="none" fill="#10b981" fillOpacity={0.12}
+                    stroke="none" fill="#2274CD" fillOpacity={0.14}
                     baseValue={referencePrice} isAnimationActive={false}
                     connectNulls legendType="none"
                   />
                   <Area
                     yAxisId="left" type="linear" dataKey="redY"
-                    stroke="none" fill="#f43f5e" fillOpacity={0.12}
+                    stroke="none" fill="#F96144" fillOpacity={0.14}
                     baseValue={referencePrice} isAnimationActive={false}
                     connectNulls legendType="none"
                   />
                 </>
               )}
 
-              {/* 1D price line: TWO separate series that meet exactly at crossover — pixel-perfect green/red */}
+              {/* 1D price line: TWO separate series that meet exactly at crossover — ocean blue / coral */}
               {range === '1D' && referencePrice ? (
                 <>
                   <Line
                     yAxisId="left" type="linear" dataKey="closeAbove"
-                    name="Price" stroke="#10b981" strokeWidth={2.5}
+                    name="Price" stroke="#2274CD" strokeWidth={2.5}
                     dot={renderLiveDot} activeDot={{ r: 4, strokeWidth: 0 }}
                     connectNulls={false} isAnimationActive={false}
                   />
                   <Line
                     yAxisId="left" type="linear" dataKey="closeBelow"
-                    name="" stroke="#f43f5e" strokeWidth={2.5}
+                    name="" stroke="#F96144" strokeWidth={2.5}
                     dot={renderLiveDot} activeDot={{ r: 4, strokeWidth: 0 }}
                     connectNulls={false} isAnimationActive={false}
                     legendType="none"
@@ -612,7 +614,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
               ) : (
                 <Area
                   yAxisId="left" type="linear" dataKey="close" name="Price"
-                  stroke={isGaining === true ? '#10b981' : isGaining === false ? '#f43f5e' : '#3b82f6'}
+                  stroke={isGaining === true ? '#2274CD' : isGaining === false ? '#F96144' : '#2274CD'}
                   fill={isGaining === true ? 'url(#colorPriceGreen)' : isGaining === false ? 'url(#colorPriceRed)' : 'url(#colorPrice)'}
                   fillOpacity={1} strokeWidth={2.5} dot={false}
                   activeDot={{ r: 4, strokeWidth: 0 }}
@@ -674,25 +676,29 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange }: ChartSectio
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className={`h-1.5 w-1.5 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-gray-400'}`} />
-          <p className="text-[10px] text-gray-500 font-mono uppercase">
-            {isLive ? 'Live Stream Active' : 'Delayed Data'}
-          </p>
-          {isLive && latency > 0 && (
-            <span className="text-[10px] text-blue-500/60 font-mono ml-2">
-              {(latency / 1000).toFixed(1)}s LAG
-            </span>
-          )}
-        </div>
-        <p className="text-[10px] text-gray-400 dark:text-gray-600 font-mono">
-          Updated: {isLive ? 'Just now' : 'Today'}
-        </p>
-      </div>
-      <div className="mt-8 border-t border-blue-500/10 pt-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-        <FundamentalsCards ticker={ticker} />
-      </div>
+      {!isEmbedded && (
+        <>
+          <div className="mt-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className={`h-1.5 w-1.5 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-gray-400'}`} />
+              <p className="text-[10px] text-gray-500 font-mono uppercase">
+                {isLive ? 'Live Stream Active' : 'Delayed Data'}
+              </p>
+              {isLive && latency > 0 && (
+                <span className="text-[10px] text-blue-500/60 font-mono ml-2">
+                  {(latency / 1000).toFixed(1)}s LAG
+                </span>
+              )}
+            </div>
+            <p className="text-[10px] text-gray-400 dark:text-gray-600 font-mono">
+              Updated: {isLive ? 'Just now' : 'Today'}
+            </p>
+          </div>
+          <div className="mt-8 border-t border-blue-500/10 pt-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <FundamentalsCards ticker={ticker} />
+          </div>
+        </>
+      )}
     </div>
   );
 };

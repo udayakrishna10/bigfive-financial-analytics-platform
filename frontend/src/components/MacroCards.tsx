@@ -67,17 +67,17 @@ export function MacroCards() {
 
     return (
         <div className="flex flex-col gap-2">
-            {/* Header with Gradient Background */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950 p-3 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 shadow-sm flex-shrink-0">
-                <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+            {/* Header with Blue, Cream & Coral Gradient Background */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0">
+                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
                 <div className="relative flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                        <div className="p-1 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
-                            <Globe className="text-emerald-500 dark:text-emerald-400" size={14} />
+                        <div className="p-1 bg-ocean-500/10 rounded-lg border border-ocean-500/20">
+                            <Globe className="text-ocean-600 dark:text-ocean-300" size={14} />
                         </div>
-                        <h2 className="text-sm font-black bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">Economic Indicators</h2>
+                        <h2 className="text-sm font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Economic Indicators</h2>
                     </div>
-                    <span className="text-[9px] text-gray-600 dark:text-slate-400 font-mono font-bold border border-gray-200 dark:border-slate-700 px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-800">
+                    <span className="text-[9px] text-ocean-700 dark:text-cream-300 font-mono font-bold border border-cream-300 dark:border-ocean-700 px-1.5 py-0.5 rounded-lg bg-cream-100 dark:bg-ocean-800">
                         FRED
                     </span>
                 </div>
@@ -85,7 +85,7 @@ export function MacroCards() {
 
             {loading ? (
                 <div className="flex justify-center items-center h-28">
-                    <Loader2 className="animate-spin text-emerald-500" size={20} />
+                    <Loader2 className="animate-spin text-coral-500" size={20} />
                 </div>
             ) : (
                 <div className="grid grid-cols-3 gap-1.5 pr-1">
@@ -99,25 +99,25 @@ export function MacroCards() {
                         return (
                             <div
                                 key={indicator.series_id}
-                                className="relative bg-white dark:bg-slate-800/50 rounded-xl p-1 border border-gray-200 dark:border-slate-700/50 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300 hover:shadow-sm hover:shadow-emerald-500/10 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center overflow-hidden h-[54px] w-full z-10"
+                                className="relative bg-cream-50/95 dark:bg-ocean-900/60 rounded-xl p-1 border border-cream-300/90 dark:border-ocean-700/50 hover:border-coral-400 dark:hover:border-coral-400/50 transition-all duration-300 hover:shadow-sm hover:shadow-coral-500/10 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center overflow-hidden h-[54px] w-full z-10"
                             >
                                 {/* Label */}
-                                <div className="text-[8px] sm:text-[9px] font-black text-gray-500 dark:text-slate-400 truncate leading-none w-full px-1 mt-1">
+                                <div className="text-[8px] sm:text-[9px] font-black text-ocean-700/75 dark:text-cream-300/70 truncate leading-none w-full px-1 mt-1">
                                     {label}
                                 </div>
 
                                 {/* Value and Change Badge Row */}
                                 <div className="flex justify-between items-center w-full px-1 pb-1 gap-1">
                                     {/* Value */}
-                                    <div className="text-[10px] sm:text-xs font-black text-gray-900 dark:text-white leading-none font-mono truncate">
+                                    <div className="text-[10px] sm:text-xs font-black text-ocean-950 dark:text-cream-50 leading-none font-mono truncate">
                                         {displayVal}
                                     </div>
 
                                     {/* Change Badge */}
                                     <div className={`flex items-center justify-center px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-bold font-mono leading-none truncate shrink-0
-                                        ${isPositive ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' :
-                                          isNegative ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' :
-                                          'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}
+                                        ${isPositive ? 'bg-ocean-500/10 text-ocean-600 dark:text-ocean-300' :
+                                          isNegative ? 'bg-coral-500/10 text-coral-600 dark:text-coral-400' :
+                                          'bg-cream-200 text-ocean-700 dark:bg-ocean-800 dark:text-cream-300'}`}
                                     >
                                         <span>{change !== 0 ? `${isPositive ? '+' : ''}${change.toFixed(2)}%` : '0.00%'}</span>
                                     </div>

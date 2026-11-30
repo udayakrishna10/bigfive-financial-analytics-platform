@@ -56,4 +56,15 @@ export const api = {
 
   getFundamentals: () =>
     fetch(`${API_CONFIG.BASE_URL}/fundamentals`, { cache: 'no-store' }).then(res => res.json()),
+
+  getFullStats: async (ticker: string) => {
+    try {
+      const response = await fetch(`${API_CONFIG.BASE_URL}/api/v1/ticker/${ticker}/full-stats`);
+      if (!response.ok) throw new Error('Failed to fetch full stats');
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching full stats:', error);
+      throw error;
+    }
+  }
 };

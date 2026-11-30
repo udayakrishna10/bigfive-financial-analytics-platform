@@ -6,26 +6,26 @@ export const ArchitectureView = () => {
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-4">
 
             {/* Header */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 p-6 pb-12 rounded-3xl border border-blue-100 dark:border-blue-900/30 shadow-xl shadow-blue-500/5">
-                <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/60 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-6 pb-12 rounded-3xl border border-cream-300 dark:border-ocean-800/70 shadow-xl shadow-ocean-900/5">
+                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
                 <div className="relative z-10">
-                    <h2 className="text-3xl font-black bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-3">
+                    <h2 className="text-3xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent mb-3">
                         Evolution of Architecture
                     </h2>
-                    <p className="text-gray-700 dark:text-slate-300 max-w-3xl text-base leading-relaxed">
+                    <p className="text-ocean-900/85 dark:text-cream-200 max-w-3xl text-base leading-relaxed">
                         The platform evolved from expensive Kubernetes infrastructure (Phase 1) to cost-efficient serverless architecture (Phase 2), and now includes AI-powered market analysis across stocks, crypto, and economic data (Phase 3).
                     </p>
                 </div>
 
                 {/* Scroll Indicator - Absolute Bottom Center */}
-                <div className="absolute bottom-3 left-0 right-0 flex justify-center items-center gap-2 text-blue-500/80 dark:text-blue-400/80 text-[10px] font-bold uppercase tracking-widest animate-pulse z-20">
+                <div className="absolute bottom-3 left-0 right-0 flex justify-center items-center gap-2 text-coral-600 dark:text-coral-400 text-[10px] font-bold uppercase tracking-widest animate-pulse z-20">
                     <ChevronDown size={14} className="animate-bounce" />
                     Scroll for Details
                 </div>
             </div>
 
             {/* Comparison Table */}
-            <div className="overflow-hidden rounded-3xl border border-gray-200 dark:border-white/10 shadow-2xl bg-white dark:bg-slate-900/60 backdrop-blur-xl">
+            <div className="overflow-hidden rounded-3xl border border-cream-300 dark:border-ocean-800/70 shadow-2xl bg-cream-50/95 dark:bg-ocean-900/60 backdrop-blur-xl">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -170,41 +170,41 @@ export const ArchitectureView = () => {
 
             {/* Impact Metrics (Moved & Resized) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-blue-600 p-3 rounded-2xl shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all duration-300 group">
+                <div className="relative overflow-hidden bg-gradient-to-br from-ocean-600 to-ocean-800 p-3 rounded-2xl shadow-lg shadow-ocean-600/20 hover:shadow-ocean-600/30 transition-all duration-300 group">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center gap-3">
                         <div className="flex-1 text-center">
-                            <h4 className="text-emerald-100 font-bold uppercase tracking-widest text-[10px] mb-0.5">Impact Metric</h4>
-                            <h3 className="text-lg font-black text-white tracking-tight mb-0.5">Approx 85% Cost Reduction</h3>
-                            <p className="text-[10px] text-emerald-100 leading-tight">From $70/mo (GKE) to ~$10/mo (Cloud Run).</p>
+                            <h4 className="text-cream-100 font-bold uppercase tracking-widest text-[10px] mb-0.5">Impact Metric</h4>
+                            <h3 className="text-lg font-black text-cream-50 tracking-tight mb-0.5">Approx 85% Cost Reduction</h3>
+                            <p className="text-[10px] text-cream-200 leading-tight">From $70/mo (GKE) to ~$10/mo (Cloud Run).</p>
                         </div>
                         <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-md">
-                            <DollarSign size={16} className="text-white" />
+                            <DollarSign size={16} className="text-cream-50" />
                         </div>
                     </div>
                 </div>
-                <div className="relative overflow-hidden bg-gradient-to-br from-purple-500 to-indigo-600 p-3 rounded-2xl shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all duration-300 group">
+                <div className="relative overflow-hidden bg-gradient-to-br from-coral-500 to-coral-700 p-3 rounded-2xl shadow-lg shadow-coral-500/20 hover:shadow-coral-500/30 transition-all duration-300 group">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center gap-3">
                         <div className="flex-1 text-center">
-                            <h4 className="text-purple-100 font-bold uppercase tracking-widest text-[10px] mb-0.5">System Strategy</h4>
-                            <h3 className="text-lg font-black text-white tracking-tight mb-0.5">Zero-Ops Managed</h3>
-                            <p className="text-[10px] text-purple-100 leading-tight">Fully automated, decoupled serverless.</p>
+                            <h4 className="text-cream-100 font-bold uppercase tracking-widest text-[10px] mb-0.5">System Strategy</h4>
+                            <h3 className="text-lg font-black text-cream-50 tracking-tight mb-0.5">Zero-Ops Managed</h3>
+                            <p className="text-[10px] text-cream-100 leading-tight">Fully automated, decoupled serverless.</p>
                         </div>
                         <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-md">
-                            <Activity size={16} className="text-white" />
+                            <Activity size={16} className="text-cream-50" />
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Data Architecture Visualization */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-slate-900 dark:via-slate-900 dark:to-purple-950 border border-purple-100 dark:border-purple-900/30 p-6 rounded-3xl shadow-2xl shadow-purple-500/10">
-                <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-coral-50/40 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 border border-cream-300 dark:border-ocean-800/70 p-6 rounded-3xl shadow-2xl shadow-ocean-900/5">
+                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
                 <div className="relative">
                     <div className="mb-6">
-                        <h2 className="text-3xl font-black bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 dark:from-purple-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent mb-2">Data Architecture</h2>
-                        <p className="text-gray-700 dark:text-slate-400 text-base">End-to-End Pipeline Visualization</p>
+                        <h2 className="text-3xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent mb-2">Data Architecture</h2>
+                        <p className="text-ocean-800/80 dark:text-cream-300/80 text-base">End-to-End Pipeline Visualization</p>
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">

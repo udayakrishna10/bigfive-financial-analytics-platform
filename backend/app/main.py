@@ -1844,3 +1844,47 @@ def get_intraday_history(ticker: str = Query(..., description="Ticker to fetch h
     except Exception as e:
         logger.error(f"Failed to fetch intraday history for {ticker}: {e}")
         return {"ticker": ticker, "points": [], "error": str(e)}
+
+@app.get("/api/v1/ticker/{symbol}/full-stats")
+def get_full_stats(symbol: str):
+    """
+    Combines Yahoo Finance Statistics and News into a single payload
+    for the Phase 4 Summary component.
+    """
+    try:
+        import yfinance as yf
+        ticker = yf.Ticker(symbol)
+        
+        info = ticker.info
+        news = ticker.news
+
+        # Handle rate limiting or missing data gracefully
+        if not info:
+             return {"error": "No data found or rate limited by Yahoo Finance"}
+
+        stats = {
+            "previousClose": info.get("previousClose"),
+            "open": info.get("open"),
+            "bid": f"{info.get('bid', 0)} x {info.get('bidSize', 0)}",
+            "ask": f"{info.get('ask', 0)} x {info.get('askSize', 0)}",
+            "daysRange": f"{info.get('dayLow', 0)} - {info.get('dayHigh', 0)}",
+            "fiftyTwoWeekRange": f"{info.get('fiftyTwoWeekLow', 0)} - {info.get('fiftyTwoWeekHigh', 0)}",
+            "volume": info.get("volume"),
+            "averageVolume": info.get("averageVolume"),
+            "marketCap": info.get("marketCap"),
+            "beta": info.get("beta"),
+            "peRatio": info.get("trailingPE"),
+            "eps": info.get("trailingEps"),
+            "earningsDate": info.get("earningsDate", []),
+            "forwardDividendYield": f"{info.get('dividendRate', '--')} ({info.get('dividendYield', 0) * 100 if info.get('dividendYield') else '--'}%)",
+            "exDividendDate": info.get("exDividendDate", "--"),
+            "targetEst": info.get("targetMeanPrice")
+        }
+
+        return {
+            "symbol": symbol,
+            "stats": stats,
+            "news": news[:5] if news else []
+        }
+    except Exception as e:
+        return {"error": str(e)}

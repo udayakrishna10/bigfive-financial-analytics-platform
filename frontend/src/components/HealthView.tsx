@@ -15,31 +15,31 @@ export const HealthView = () => {
   return (
     <div className="flex flex-col h-full justify-center">
       <div className="max-w-2xl mx-auto w-full">
-        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-green-50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950 p-6 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 shadow-lg shadow-emerald-500/5">
-          <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+        <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-6 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
+          <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
           <div className="relative">
             <div className="flex items-center gap-3 mb-6">
-              <div className={`p-2 rounded-xl ${status?.status === 'ok' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>
+              <div className={`p-2.5 rounded-xl border ${status?.status === 'ok' ? 'bg-ocean-500/10 text-ocean-600 dark:text-ocean-300 border-ocean-500/20' : 'bg-coral-500/10 text-coral-500 border-coral-500/20'}`}>
                 <ShieldCheck size={28} />
               </div>
               <div>
-                <h2 className="text-xl font-black bg-gradient-to-r from-emerald-600 to-green-600 dark:from-emerald-400 dark:to-green-400 bg-clip-text text-transparent">System Integrity</h2>
-                <p className="text-gray-600 dark:text-slate-400 text-xs font-medium">Cloud Run (Serverless) Status</p>
+                <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">System Integrity</h2>
+                <p className="text-ocean-700/80 dark:text-cream-300/70 text-xs font-medium">Cloud Run (Serverless) Status</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-gray-200 dark:border-slate-700/50">
-                <div className="flex items-center gap-2 text-gray-700 dark:text-slate-400 mb-2">
-                  <Server size={14} /> <span className="text-[10px] uppercase font-black tracking-wider">Backend</span>
+              <div className="p-4 bg-cream-50/95 dark:bg-ocean-900/60 rounded-xl border border-cream-300 dark:border-ocean-700/60">
+                <div className="flex items-center gap-2 text-ocean-700 dark:text-cream-300 mb-2">
+                  <Server size={14} className="text-coral-500" /> <span className="text-[10px] uppercase font-black tracking-wider">Backend</span>
                 </div>
-                <p className="text-gray-900 dark:text-white font-mono text-sm font-bold">{status?.service || 'bigfive-backend'}</p>
+                <p className="text-ocean-950 dark:text-cream-50 font-mono text-sm font-bold">{status?.service || 'bigfive-backend'}</p>
               </div>
-              <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-gray-200 dark:border-slate-700/50">
-                <div className="flex items-center gap-2 text-gray-700 dark:text-slate-400 mb-2">
-                  <Globe size={14} /> <span className="text-[10px] uppercase font-black tracking-wider">External IP</span>
+              <div className="p-4 bg-cream-50/95 dark:bg-ocean-900/60 rounded-xl border border-cream-300 dark:border-ocean-700/60">
+                <div className="flex items-center gap-2 text-ocean-700 dark:text-cream-300 mb-2">
+                  <Globe size={14} className="text-ocean-500" /> <span className="text-[10px] uppercase font-black tracking-wider">External IP</span>
                 </div>
-                <p className="text-gray-900 dark:text-white font-mono text-sm font-bold">Managed URL</p>
+                <p className="text-ocean-950 dark:text-cream-50 font-mono text-sm font-bold">Managed URL</p>
               </div>
             </div>
           </div>

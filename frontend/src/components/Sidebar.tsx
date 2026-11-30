@@ -33,21 +33,22 @@ export const Sidebar = ({ activeTab, setActiveTab, onClose }: SidebarProps) => {
   ];
 
   return (
-    <aside className={`transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'} border-r border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950 flex flex-col z-30 pb-14 relative`}>
+    <aside className={`transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'} border-r border-cream-300/80 dark:border-ocean-800/70 bg-cream-50/95 dark:bg-ocean-950/95 backdrop-blur-xl flex flex-col z-30 pb-14 relative shadow-sm`}>
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3 top-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full p-1 text-slate-500 hover:text-blue-500 z-50 shadow-sm hover:shadow-md transition-all hidden md:flex"
+        className="absolute -right-3 top-8 bg-cream-50 dark:bg-ocean-900 border border-cream-300 dark:border-ocean-700 rounded-full p-1 text-ocean-700 dark:text-cream-200 hover:text-coral-500 dark:hover:text-coral-400 hover:border-coral-400 z-50 shadow-sm hover:shadow-md transition-all hidden md:flex"
       >
         {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </button>
 
-      <div className={`px-4 py-6 mb-4 flex items-center ${isCollapsed ? 'justify-center' : ''}`}>
-        <h1 className={`font-black tracking-tighter text-slate-900 dark:text-white transition-all ${isCollapsed ? 'text-sm' : 'text-3xl'}`}>
+      <div className={`px-4 py-6 mb-4 flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
+        <div className="w-2.5 h-7 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500 flex-shrink-0" />
+        <h1 className={`font-black tracking-tighter bg-gradient-to-r from-ocean-900 via-ocean-700 to-coral-600 dark:from-cream-50 dark:via-ocean-200 dark:to-coral-400 bg-clip-text text-transparent transition-all ${isCollapsed ? 'text-xs' : 'text-3xl'}`}>
           BigFive
         </h1>
       </div>
 
-      <nav className={`flex-1 px-4 space-y-2 ${isCollapsed ? 'px-2' : ''}`}>
+      <nav className={`flex-1 px-4 space-y-1.5 ${isCollapsed ? 'px-2' : ''}`}>
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -60,27 +61,27 @@ export const Sidebar = ({ activeTab, setActiveTab, onClose }: SidebarProps) => {
                 if (onClose) onClose();
               }}
               className={`w-full flex items-center ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-4'} py-3 rounded-2xl transition-all duration-200 group relative ${isActive
-                ? 'bg-blue-50 dark:bg-blue-600/10 text-blue-600 dark:text-blue-400'
-                : 'text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 dark:from-ocean-700 dark:to-ocean-800 text-cream-50 shadow-md shadow-ocean-600/20 border border-ocean-500/30'
+                : 'text-ocean-800/75 dark:text-cream-200/70 hover:text-ocean-950 dark:hover:text-cream-50 hover:bg-cream-200/70 dark:hover:bg-ocean-900/60'
                 }`}
               title={isCollapsed ? item.label : undefined}
             >
-              <Icon size={20} className={`flex-shrink-0 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'group-hover:text-slate-900 dark:group-hover:text-slate-200'}`} />
+              <Icon size={20} className={`flex-shrink-0 transition-colors ${isActive ? 'text-coral-300' : 'text-ocean-600/70 dark:text-ocean-300/70 group-hover:text-coral-500 dark:group-hover:text-coral-400'}`} />
               {!isCollapsed && <span className="font-semibold text-sm whitespace-normal text-left leading-tight">{item.label}</span>}
               {isActive && !isCollapsed && (
-                <div className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+                <div className="ml-auto w-2 h-2 rounded-full bg-coral-400 shadow-sm shadow-coral-500/80" />
               )}
             </button>
           );
         })}
       </nav>
 
-      <div className="p-4 mt-auto border-t border-slate-200 dark:border-slate-900">
-        <div className={`bg-slate-100 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-800 ${isCollapsed ? 'p-3 flex justify-center items-center' : 'p-4'}`}>
-          {!isCollapsed && <p className="text-[10px] font-bold text-slate-600 dark:text-slate-500 uppercase tracking-widest mb-1">Status</p>}
+      <div className="p-4 mt-auto border-t border-cream-300/80 dark:border-ocean-800/70">
+        <div className={`bg-cream-100 dark:bg-ocean-900/60 rounded-2xl border border-cream-300 dark:border-ocean-800 ${isCollapsed ? 'p-3 flex justify-center items-center' : 'p-4'}`}>
+          {!isCollapsed && <p className="text-[10px] font-bold text-ocean-700/70 dark:text-cream-300/60 uppercase tracking-widest mb-1">Infrastructure</p>}
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-            {!isCollapsed && <span className="text-xs text-slate-700 dark:text-slate-300 font-mono">SERVERLESS</span>}
+            <div className="w-2 h-2 rounded-full bg-coral-500 animate-pulse flex-shrink-0" />
+            {!isCollapsed && <span className="text-xs text-ocean-900 dark:text-cream-100 font-mono font-bold">SERVERLESS</span>}
           </div>
         </div>
       </div>

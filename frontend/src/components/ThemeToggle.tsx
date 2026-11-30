@@ -19,13 +19,13 @@ export function ThemeToggle() {
     return (
         <button
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-lg bg-slate-200 dark:bg-slate-800/50 hover:bg-slate-300 dark:hover:bg-slate-700/50 border border-slate-300 dark:border-slate-700 transition-all duration-200 group"
+            className="p-2 rounded-xl bg-cream-100 dark:bg-ocean-900/80 hover:bg-coral-50 dark:hover:bg-ocean-800 border border-cream-300 dark:border-ocean-700/70 hover:border-coral-300 dark:hover:border-coral-500/40 transition-all duration-200 group shadow-sm"
             aria-label="Toggle theme"
         >
             {darkMode ? (
-                <Sun className="w-5 h-5 text-yellow-400 group-hover:rotate-180 transition-transform duration-300" />
+                <Sun className="w-4 h-4 text-coral-400 group-hover:rotate-180 transition-transform duration-300" />
             ) : (
-                <Moon className="w-5 h-5 text-slate-600 dark:text-blue-400 group-hover:-rotate-12 transition-transform duration-300" />
+                <Moon className="w-4 h-4 text-ocean-700 group-hover:text-coral-500 group-hover:-rotate-12 transition-all duration-300" />
             )}
         </button>
     );

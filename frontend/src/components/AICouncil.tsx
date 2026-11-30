@@ -246,19 +246,19 @@ export const AICouncil = () => {
     return (
         <div className="flex flex-col space-y-6 w-full max-w-7xl mx-auto pb-10">
             {/* --- Control Header --- */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 shadow-xl shadow-indigo-500/5 transition-all duration-500">
-                <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '24px 24px' }} />
+            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-xl shadow-ocean-900/5 transition-all duration-500">
+                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
                 <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
                     <div className="flex items-center gap-4">
-                        <div className={`p-3 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 ${loading ? 'animate-pulse scale-110' : ''}`}>
-                            <Users className="text-indigo-500" size={24} />
+                        <div className={`p-3 bg-ocean-500/10 rounded-2xl border border-ocean-500/20 ${loading ? 'animate-pulse scale-110' : ''}`}>
+                            <Users className="text-ocean-600 dark:text-ocean-300" size={24} />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-black bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-500 bg-clip-text text-transparent">
+                            <h2 className="text-2xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
                                 AI Strategic Council
                             </h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.2em] flex items-center gap-2">
-                                <Zap size={12} className="text-amber-500 animate-pulse" />
+                            <p className="text-xs text-ocean-700/80 dark:text-cream-300/70 font-bold uppercase tracking-[0.2em] flex items-center gap-2">
+                                <Zap size={12} className="text-coral-500 animate-pulse" />
                                 Real-Time Deliberation Protocol
                             </p>
                         </div>
@@ -271,8 +271,8 @@ export const AICouncil = () => {
                                 onClick={() => toggleTicker(t)}
                                 disabled={loading}
                                 className={`px-4 py-2 rounded-xl text-xs font-black transition-all duration-300 border-2 ${selectedTickers.includes(t)
-                                    ? 'bg-indigo-500/10 border-indigo-500/50 text-indigo-400 shadow-[0_0_15px_-5px_rgba(99,102,241,0.5)]'
-                                    : 'bg-white/5 border-white/5 text-white/40 hover:border-white/20'
+                                    ? 'bg-ocean-600/10 border-coral-500/70 text-ocean-800 dark:text-cream-50 shadow-sm'
+                                    : 'bg-cream-100/80 dark:bg-ocean-900/50 border-cream-300 dark:border-ocean-800 text-ocean-700/60 dark:text-cream-300/50 hover:border-ocean-400'
                                     }`}
                             >
                                 {t}
@@ -283,7 +283,7 @@ export const AICouncil = () => {
                     <button
                         onClick={convene}
                         disabled={loading || selectedTickers.length === 0}
-                        className="flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl font-black text-sm shadow-xl shadow-indigo-500/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
+                        className="flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-ocean-600 to-coral-500 hover:from-ocean-700 hover:to-coral-600 text-cream-50 rounded-xl font-black text-sm shadow-xl shadow-coral-500/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
                     >
                         {loading ? <Loader2 className="animate-spin" size={20} /> : <Zap size={20} />}
                         {loading ? 'ANALYZING PORTFOLIO...' : 'CONVENE COUNCIL'}
@@ -686,15 +686,15 @@ export const AICouncil = () => {
                 </div>
 
                 {!loading && feed.length === 0 && !error && (
-                    <div className="flex-1 flex flex-col items-center justify-center py-24 px-4 text-center border-2 border-dashed border-gray-200 dark:border-white/5 rounded-3xl">
-                        <Users className="relative text-indigo-500 opacity-20 mb-8" size={80} />
-                        <h3 className="text-2xl font-black text-gray-900 dark:text-white mb-3 tracking-tight">Council Chamber Awaits</h3>
-                        <p className="text-sm text-gray-500 dark:text-slate-400 max-w-sm mb-10 font-bold uppercase tracking-wider">Selection: <span className="text-indigo-500">{selectedTickers.join(', ')}</span></p>
+                    <div className="flex-1 flex flex-col items-center justify-center py-24 px-4 text-center border-2 border-dashed border-cream-300 dark:border-ocean-800 rounded-3xl bg-cream-50/50 dark:bg-ocean-900/20">
+                        <Users className="relative text-ocean-600 dark:text-coral-400 opacity-30 mb-8" size={80} />
+                        <h3 className="text-2xl font-black text-ocean-950 dark:text-cream-50 mb-3 tracking-tight">Council Chamber Awaits</h3>
+                        <p className="text-sm text-ocean-700/70 dark:text-cream-300/70 max-w-sm mb-10 font-bold uppercase tracking-wider">Selection: <span className="text-coral-500">{selectedTickers.join(', ')}</span></p>
                         <div className="flex items-center gap-4">
                             {['bull', 'bear', 'chart', 'globe', 'news'].map((icon, i) => {
                                 const Icon = AGENT_ICON_MAP[icon];
                                 return (
-                                    <div key={icon} className="p-3 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-gray-400 dark:text-slate-600 animate-bounce" style={{ animationDelay: `${i * 150}ms` }}><Icon size={20} /></div>
+                                    <div key={icon} className="p-3 bg-cream-100 dark:bg-ocean-900/60 border border-cream-300 dark:border-ocean-700 rounded-xl text-ocean-600 dark:text-coral-400 animate-bounce" style={{ animationDelay: `${i * 150}ms` }}><Icon size={20} /></div>
                                 );
                             })}
                         </div>

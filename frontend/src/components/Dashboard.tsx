@@ -45,18 +45,18 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <RefreshCw className="animate-spin text-blue-500" size={32} />
+        <RefreshCw className="animate-spin text-coral-500" size={32} />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-8 bg-gradient-to-br from-rose-50 to-red-50 dark:from-rose-950 dark:to-red-950 border border-rose-200 dark:border-rose-900/30 rounded-3xl text-center shadow-xl">
-        <AlertTriangle className="mx-auto text-rose-500 dark:text-rose-400 mb-4" size={40} />
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Connection Error</h3>
-        <p className="text-gray-700 dark:text-rose-300 text-sm mb-6">{error}</p>
-        <button onClick={loadData} className="px-6 py-3 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white rounded-xl text-sm font-semibold transition-all shadow-lg hover:shadow-xl">
+      <div className="p-8 bg-gradient-to-br from-coral-50 to-cream-100 dark:from-ocean-900 dark:to-coral-950/60 border border-coral-200 dark:border-coral-800/40 rounded-3xl text-center shadow-xl">
+        <AlertTriangle className="mx-auto text-coral-500 dark:text-coral-400 mb-4" size={40} />
+        <h3 className="text-xl font-bold text-ocean-950 dark:text-cream-50 mb-2">Connection Error</h3>
+        <p className="text-ocean-800 dark:text-coral-200 text-sm mb-6">{error}</p>
+        <button onClick={loadData} className="px-6 py-3 bg-gradient-to-r from-ocean-600 to-coral-500 hover:from-ocean-700 hover:to-coral-600 text-cream-50 rounded-xl text-sm font-semibold transition-all shadow-lg hover:shadow-xl">
           Retry Connection
         </button>
       </div>
@@ -70,15 +70,19 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
   return (
     <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-full lg:overflow-hidden pb-2">
       {/* Tech Stocks Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 p-4 rounded-2xl border border-blue-100 dark:border-blue-900/30 shadow-lg flex-shrink-0">
-        <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '24px 24px' }}></div>
+      <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/60 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
+        <div className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-coral-500/10 blur-3xl pointer-events-none" />
         <div className="relative">
-          <div className="flex justify-between items-center mb-2">
-            <h2 className="text-lg font-black bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">Tech Stocks</h2>
+          <div className="flex justify-between items-center mb-2.5">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500" />
+              <h2 className="text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Tech Stocks</h2>
+            </div>
             {isLive && (
-              <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-500/10 rounded-full border border-emerald-500/20">
-                <Radio className="text-emerald-500 animate-pulse" size={12} />
-                <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">Live: {Math.round(latency / 1000)}s Latency</span>
+              <div className="flex items-center gap-1.5 px-2.5 py-0.5 bg-coral-500/10 dark:bg-coral-500/15 rounded-full border border-coral-500/25">
+                <Radio className="text-coral-500 animate-pulse" size={12} />
+                <span className="text-[9px] font-bold text-coral-600 dark:text-coral-400 uppercase tracking-widest">Live: {Math.round(latency / 1000)}s Latency</span>
               </div>
             )}
           </div>
@@ -92,25 +96,25 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                 <div
                   key={s.ticker}
                   onClick={() => onTickerSelect?.(s.ticker)}
-                  className={`bg-white dark:bg-slate-800/50 border border-gray-200 dark:border-slate-700/50 p-2.5 rounded-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 flex flex-col justify-between h-[100px] overflow-hidden relative ${livePoint ? 'ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5' : ''}`}
+                  className={`bg-cream-50/95 dark:bg-ocean-900/60 border border-cream-300/90 dark:border-ocean-700/50 p-2.5 rounded-xl hover:border-coral-400 dark:hover:border-coral-400/60 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-coral-500/10 hover:-translate-y-0.5 flex flex-col justify-between h-[100px] overflow-hidden relative ${livePoint ? 'ring-1 ring-ocean-500/25 shadow-md shadow-ocean-500/5' : ''}`}
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
                   {/* Top Row: Logo, Ticker, Return Badge */}
                   <div className="relative flex justify-between items-center z-10 w-full mb-0.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                       {getLogo(s.ticker) && <img src={getLogo(s.ticker) || ""} alt="" className="w-4 h-4 object-contain shrink-0" />}
-                      <span className="text-gray-900 dark:text-white text-xs font-black uppercase tracking-tight">{s.ticker}</span>
+                      <span className="text-ocean-950 dark:text-cream-50 text-xs font-black uppercase tracking-tight">{s.ticker}</span>
                       {livePoint && (
-                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shrink-0" title="LIVE" />
+                        <span className="w-1.5 h-1.5 bg-coral-500 rounded-full animate-pulse shrink-0" title="LIVE" />
                       )}
                     </div>
-                    <span className={`text-[9px] font-black font-mono px-1 py-0.5 rounded shrink-0 ${displayReturn >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
+                    <span className={`text-[9px] font-black font-mono px-1 py-0.5 rounded shrink-0 ${displayReturn >= 0 ? 'bg-ocean-500/10 text-ocean-600 dark:text-ocean-300' : 'bg-coral-500/10 text-coral-600 dark:text-coral-400'}`}>
                       {displayReturn >= 0 ? '+' : ''}{displayReturn.toFixed(1)}%
                     </span>
                   </div>
 
                   {/* Middle Row: Price */}
-                  <div className="text-sm font-black text-gray-900 dark:text-white font-mono z-10 text-left w-full leading-none mb-1">
+                  <div className="text-sm font-black text-ocean-950 dark:text-cream-50 font-mono z-10 text-left w-full leading-none mb-1">
                     ${typeof displayPrice === 'number' ? displayPrice.toFixed(2) : '0.00'}
                   </div>
 
@@ -123,7 +127,7 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                           <Line
                             type="monotone"
                             dataKey="close"
-                            stroke={displayReturn >= 0 ? '#10b981' : '#f43f5e'}
+                            stroke={displayReturn >= 0 ? '#2274CD' : '#F96144'}
                             strokeWidth={2}
                             dot={false}
                             isAnimationActive={false}
@@ -134,14 +138,14 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
                   )}
 
                   {/* Bottom Row: RSI stats */}
-                  <div className="relative pt-1 border-t border-gray-200/50 dark:border-slate-800/80 flex items-center justify-between z-10">
+                  <div className="relative pt-1 border-t border-cream-300/80 dark:border-ocean-800/80 flex items-center justify-between z-10">
                     <div className="flex items-center gap-1">
-                      <span className="text-gray-500 dark:text-slate-400 text-[8px] font-bold uppercase tracking-wider">RSI (14)</span>
+                      <span className="text-ocean-700/70 dark:text-cream-300/70 text-[8px] font-bold uppercase tracking-wider">RSI (14)</span>
                       {!livePoint && (
-                        <span className="text-[7px] text-gray-400 dark:text-slate-600 font-bold uppercase tracking-wider border border-gray-200/50 dark:border-slate-800/80 px-0.5 rounded">prev</span>
+                        <span className="text-[7px] text-ocean-600/60 dark:text-cream-400/50 font-bold uppercase tracking-wider border border-cream-300 dark:border-ocean-700 px-0.5 rounded bg-cream-100 dark:bg-ocean-900">prev</span>
                       )}
                     </div>
-                    <span className={`font-mono font-bold text-[10px] ${s.rsi_14 > 70 ? 'text-rose-500' : s.rsi_14 < 30 ? 'text-emerald-500' : 'text-gray-900 dark:text-slate-200'}`}>
+                    <span className={`font-mono font-bold text-[10px] ${s.rsi_14 > 70 ? 'text-coral-600 dark:text-coral-400' : s.rsi_14 < 30 ? 'text-ocean-600 dark:text-ocean-300' : 'text-ocean-950 dark:text-cream-100'}`}>
                       {s.rsi_14?.toFixed(1) || "N/A"}
                     </span>
                   </div>
@@ -174,8 +178,8 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
 
       {/* Footer Note - Always visible */}
       <div className="flex items-center justify-center gap-1.5 mt-auto flex-shrink-0 pt-1">
-        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-        <p className="text-[10px] text-gray-500 dark:text-slate-400 font-bold uppercase tracking-wider font-mono">
+        <div className="h-1.5 w-1.5 rounded-full bg-coral-500 animate-pulse" />
+        <p className="text-[10px] text-ocean-700/70 dark:text-cream-300/60 font-bold uppercase tracking-wider font-mono">
           Data updates daily by 9:00 PM ET
         </p>
       </div>

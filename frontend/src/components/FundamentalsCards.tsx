@@ -109,55 +109,55 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     };
 
     const getIndicatorColor = (key: keyof Fundamental, val: any) => {
-        if (val === null || val === undefined) return 'text-slate-700 dark:text-slate-300';
+        if (val === null || val === undefined) return 'text-ocean-900 dark:text-cream-200';
 
         switch (key) {
             case 'trailingPE':
             case 'forwardPE':
             case 'enterpriseToEbitda':
-                return val < 25 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val > 45 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val < 25 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val > 45 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'profitMargins':
             case 'operatingMargins':
             case 'grossMargins':
             case 'ebitdaMargins':
             case 'returnOnEquity':
             case 'returnOnAssets':
-                return val > 0.2 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val < 0.1 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val > 0.2 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val < 0.1 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'revenueGrowth':
             case 'earningsQuarterlyGrowth':
-                return val > 0.15 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val < 0.05 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val > 0.15 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val < 0.05 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'debtToEquity':
-                return val < 50 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val > 150 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val < 50 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val > 150 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'currentRatio':
             case 'quickRatio':
-                return val > 1.25 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val < 1.0 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val > 1.25 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val < 1.0 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'overallRisk':
-                return val <= 3 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : val >= 7 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                return val <= 3 ? 'text-ocean-600 dark:text-ocean-300 font-bold' : val >= 7 ? 'text-coral-600 dark:text-coral-400 font-bold' : 'text-ocean-900 dark:text-cream-200 font-medium';
             case 'recommendationKey':
-                if (val === 'buy' || val === 'strong_buy') return 'text-emerald-600 dark:text-emerald-400 font-bold';
-                if (val === 'sell' || val === 'strong_sell') return 'text-rose-600 dark:text-rose-400 font-bold';
-                return 'text-amber-600 dark:text-amber-400 font-bold';
+                if (val === 'buy' || val === 'strong_buy') return 'text-ocean-600 dark:text-ocean-300 font-bold';
+                if (val === 'sell' || val === 'strong_sell') return 'text-coral-600 dark:text-coral-400 font-bold';
+                return 'text-coral-500 dark:text-coral-300 font-bold';
             default:
-                return 'text-slate-700 dark:text-slate-300 font-medium';
+                return 'text-ocean-900 dark:text-cream-200 font-medium';
         }
     };
 
     if (loading) {
         return (
             <div className="flex justify-center items-center h-48">
-                <Loader2 className="animate-spin text-blue-500" size={32} />
+                <Loader2 className="animate-spin text-coral-500" size={32} />
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="p-6 bg-red-50 dark:bg-red-900/10 rounded-2xl border border-red-200 dark:border-red-800 text-center">
-                <AlertCircle className="w-10 h-10 text-red-500 mx-auto mb-3" />
-                <p className="text-red-700 dark:text-red-300 font-medium mb-4">{error}</p>
+            <div className="p-6 bg-coral-50 dark:bg-coral-900/10 rounded-2xl border border-coral-200 dark:border-coral-800 text-center">
+                <AlertCircle className="w-10 h-10 text-coral-500 mx-auto mb-3" />
+                <p className="text-coral-700 dark:text-coral-300 font-medium mb-4">{error}</p>
                 <button
                     onClick={fetchFundamentals}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm font-medium"
+                    className="px-4 py-2 bg-cream-50 dark:bg-ocean-900 border border-cream-300 dark:border-ocean-700 rounded-lg hover:bg-cream-100 dark:hover:bg-ocean-800 transition-colors text-sm font-medium"
                 >
                     <RefreshCw className="w-4 h-4 inline-block mr-2" />
                     Retry
@@ -176,13 +176,13 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
         if (isCrypto) return null;
 
         return (
-            <div className="p-4 bg-orange-50 border border-orange-200 text-orange-800 rounded-xl text-center">
-                <AlertCircle className="w-8 h-8 mx-auto mb-2 text-orange-500" />
+            <div className="p-4 bg-coral-50 border border-coral-200 text-coral-800 rounded-xl text-center">
+                <AlertCircle className="w-8 h-8 mx-auto mb-2 text-coral-500" />
                 <p className="font-bold">No Fundamentals Data Available</p>
                 <p className="text-xs mt-1">Found 0 records in database for this view.</p>
                 <button
                     onClick={fetchFundamentals}
-                    className="mt-3 px-3 py-1 bg-white border border-orange-200 rounded text-xs font-bold hover:bg-orange-100"
+                    className="mt-3 px-3 py-1 bg-cream-50 border border-coral-200 rounded text-xs font-bold hover:bg-coral-100"
                 >
                     Retry Fetch
                 </button>
@@ -195,23 +195,23 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
         return (
             <>
                 {/* Key Fundamentals Title / Header Card */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 p-3 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 shadow-sm flex-shrink-0 z-10">
-                    <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05))]" style={{ backgroundSize: '30px 30px' }}></div>
+                <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0 z-10">
+                    <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
                     <div className="relative flex items-center justify-between gap-2 z-10">
                         <div className="flex items-center gap-1.5">
-                            <div className="p-1 bg-indigo-500/10 rounded-lg border border-indigo-500/20">
-                                <BarChart3 className="text-indigo-500 dark:text-indigo-400" size={14} />
+                            <div className="p-1 bg-ocean-500/10 rounded-lg border border-ocean-500/20">
+                                <BarChart3 className="text-coral-500 dark:text-coral-400" size={14} />
                             </div>
-                            <h2 className="text-sm font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">Key Fundamentals</h2>
+                            <h2 className="text-sm font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Key Fundamentals</h2>
                         </div>
-                        <span className="text-[9px] text-gray-600 dark:text-slate-400 font-mono font-bold border border-gray-200 dark:border-slate-700 px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-800">
+                        <span className="text-[9px] text-ocean-700 dark:text-cream-300 font-mono font-bold border border-cream-300 dark:border-ocean-700 px-1.5 py-0.5 rounded-lg bg-cream-100 dark:bg-ocean-800">
                             BigQuery
                         </span>
                     </div>
                 </div>
 
                 {/* Key Fundamentals Table Card */}
-                <div className="relative flex flex-col bg-white dark:bg-slate-800/50 p-3 rounded-2xl border border-gray-200 dark:border-slate-700/50 shadow-lg overflow-hidden flex-1 min-h-0 z-10 w-full">
+                <div className="relative flex flex-col bg-cream-50/95 dark:bg-ocean-900/60 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg overflow-hidden flex-1 min-h-0 z-10 w-full">
                     <div className="relative flex-1 pr-1 scrollbar-hide z-10 w-full h-full">
                         <table className="w-full h-full text-left text-[10px] md:text-xs table-fixed">
                             <colgroup>
@@ -222,7 +222,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                                 <col className="w-[22%]" />
                             </colgroup>
                             <thead>
-                                <tr className="border-b border-indigo-100 dark:border-indigo-500/20 text-slate-500 dark:text-slate-400">
+                                <tr className="border-b border-cream-300 dark:border-ocean-800 text-ocean-700/80 dark:text-cream-300/70">
                                     <th className="pb-2 font-bold truncate">Ticker</th>
                                     <th className="pb-2 font-bold text-right pt-0 truncate">P/E</th>
                                     <th className="pb-2 font-bold text-right truncate">Cap</th>
@@ -232,15 +232,15 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                             </thead>
                             <tbody>
                                 {filteredFundamentals.map(fund => (
-                                    <tr key={fund.ticker} className="border-b border-gray-100 dark:border-slate-800/80 last:border-0 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-colors">
-                                        <td className="py-1 px-0.5 font-black text-gray-800 dark:text-gray-200 truncate">
+                                    <tr key={fund.ticker} className="border-b border-cream-200/80 dark:border-ocean-800/60 last:border-0 hover:bg-cream-200/50 dark:hover:bg-ocean-800/50 transition-colors">
+                                        <td className="py-1 px-0.5 font-black text-ocean-950 dark:text-cream-100 truncate">
                                             <div className="flex items-center gap-1 min-w-0">
                                                 {getLogo(fund.ticker) && <img src={getLogo(fund.ticker) || ''} alt="" className="w-3.5 h-3.5 object-contain shrink-0" />}
                                                 <span className="truncate">{fund.ticker}</span>
                                             </div>
                                         </td>
                                         <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('trailingPE', fund.trailingPE)}`}>{formatRatio(fund.trailingPE)}</td>
-                                        <td className="py-1 px-0.5 text-right text-gray-700 dark:text-gray-300 font-medium font-mono text-[10px] md:text-[11px] truncate">{formatCurrency(fund.marketCap)}</td>
+                                        <td className="py-1 px-0.5 text-right text-ocean-900 dark:text-cream-200 font-medium font-mono text-[10px] md:text-[11px] truncate">{formatCurrency(fund.marketCap)}</td>
                                         <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('revenueGrowth', fund.revenueGrowth)}`}>{formatPercent(fund.revenueGrowth)}</td>
                                         <td className={`py-1 px-0.5 text-right font-mono text-[10px] md:text-[11px] truncate ${getIndicatorColor('profitMargins', fund.profitMargins)}`}>{formatPercent(fund.profitMargins)}</td>
                                     </tr>
@@ -254,25 +254,28 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     }
 
     return (
-        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 shadow-lg shadow-indigo-500/5">
+        <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
             <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
-                    {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
-                </h2>
-                <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <BarChart3 size={14} /> LIVE BIGQUERY
+                <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-ocean-600 to-coral-500" />
+                    <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+                        {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
+                    </h2>
+                </div>
+                <div className="text-xs font-mono font-bold text-ocean-700 dark:text-cream-300 bg-cream-200/80 dark:bg-ocean-800/80 px-2.5 py-1 rounded-lg border border-cream-300 dark:border-ocean-700 flex items-center gap-1.5">
+                    <BarChart3 size={14} className="text-coral-500" /> LIVE BIGQUERY
                 </div>
             </div>
 
             <div className={`grid gap-4 ${ticker ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5'}`}>
                 {filteredFundamentals.map(fund => (
-                    <div key={fund.ticker} className="bg-white dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700/60 rounded-xl p-4 hover:shadow-md transition-shadow">
+                    <div key={fund.ticker} className="bg-cream-50/95 dark:bg-ocean-900/60 border border-cream-300/90 dark:border-ocean-700/60 rounded-xl p-4 hover:shadow-md hover:border-coral-400/50 transition-all">
                         {!ticker && (
-                            <div className="flex items-center gap-2 mb-4 border-b border-gray-100 dark:border-slate-700 pb-2">
+                            <div className="flex items-center gap-2 mb-4 border-b border-cream-300 dark:border-ocean-800 pb-2">
                                 {getLogo(fund.ticker) && (
                                     <img src={getLogo(fund.ticker) || ''} alt="" className="w-6 h-6 object-contain" />
                                 )}
-                                <span className="font-bold text-gray-800 dark:text-slate-200">{fund.ticker}</span>
+                                <span className="font-bold text-ocean-950 dark:text-cream-100">{fund.ticker}</span>
                             </div>
                         )}
 

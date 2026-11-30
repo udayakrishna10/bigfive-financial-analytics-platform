@@ -1,34 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-cream: #FAF6EE;
+    --bg-cream-card: #FDFBF7;
+    --border-cream: #E6DCCB;
+    --ocean-primary: #1759A8;
+    --ocean-deep: #0D2B52;
+    --coral-accent: #F96144;
+    --coral-soft: #FFE6DF;
+  }
+
   body {
-    @apply antialiased text-slate-900 dark:text-slate-200;
+    @apply antialiased text-ocean-950 dark:text-cream-100;
     font-family: 'Inter', sans-serif;
-    background: radial-gradient(circle at top left, #f1f5f9, #e2e8f0);
+    background: radial-gradient(circle at top left, #FDFBF7 0%, #FAF6EE 55%, #F3ECE0 100%);
     transition: background 0.3s ease, color 0.3s ease;
-    --volume-color: #60a5fa; /* Tailwind blue-400 (Light Blue for light mode) */
+    --volume-color: #2274CD; /* Ocean blue for light mode volume bars */
   }
 
-  /* Dark mode background */
+  /* Dark mode background - Deep Nautical Blue with warm cream text */
   .dark body {
-    background: radial-gradient(circle at top left, #0f172a, #020617);
-    --volume-color: #1e3a8a; /* Tailwind blue-900 (Dark Blue for dark mode) */
+    background: radial-gradient(circle at top left, #0D2B52 0%, #071932 60%, #041022 100%);
+    --volume-color: #4B96E4; /* Luminous ocean blue for dark mode */
   }
 
-  /* Smooth scrollbars */
+  /* Subtle editorial dot/grid texture */
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(23, 89, 168, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .dark .bg-grid-pattern {
+    background-image: radial-gradient(rgba(250, 246, 238, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Smooth scrollbars with cream & blue-coral styling */
   ::-webkit-scrollbar {
-    @apply w-1.5;
+    @apply w-1.5 h-1.5;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-slate-200 dark:bg-slate-950;
+    @apply bg-cream-200 dark:bg-ocean-950;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-400 dark:bg-slate-800 rounded-full hover:bg-slate-500 dark:hover:bg-slate-700;
+    @apply bg-ocean-400/50 dark:bg-ocean-700 rounded-full hover:bg-coral-500 dark:hover:bg-coral-400 transition-colors;
   }
 }
