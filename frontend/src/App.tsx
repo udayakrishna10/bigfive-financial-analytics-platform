@@ -58,14 +58,6 @@ export default function App() {
         <main className="flex-1 flex flex-col min-w-0 relative bg-gradient-to-br from-cream-50 via-cream-100 to-cream-200/70 dark:from-ocean-950 dark:via-ocean-900/90 dark:to-ocean-950">
           {/* Header - Blue, Cream & Coral Touch */}
           <header className="h-14 border-b border-cream-300/80 dark:border-ocean-800/60 bg-cream-50/85 dark:bg-ocean-900/60 backdrop-blur-2xl flex items-center justify-between px-4 md:px-6 z-20 shadow-sm shadow-ocean-900/5 sticky top-0">
-            {/* Subtle Header Tagline on Desktop */}
-            <div className="hidden md:flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-coral-500 shadow-sm shadow-coral-500/50" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ocean-800/70 dark:text-cream-200/70">
-                Institutional Market Intelligence
-              </span>
-            </div>
-
             {/* Mobile Center Branding */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden">
               <h1 className="font-black tracking-tighter text-2xl bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">

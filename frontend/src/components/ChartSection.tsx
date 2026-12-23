@@ -27,6 +27,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
   const { realtimeData, isLive, latency } = useRealtimeData();
   const [allPoints, setAllPoints] = useState<any[]>([]);
   const [intradayPoints, setIntradayPoints] = useState<any[]>([]);
+  const [intradayLoaded, setIntradayLoaded] = useState(false);
   const [intradayPrevClose, setIntradayPrevClose] = useState<number | null>(null);
   const [range, setRange] = useState('1D');
 
@@ -37,51 +38,78 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
   const [showVolume, setShowVolume] = useState(true);
 
   useEffect(() => {
-    api.getChart(ticker).then(data => {
-      // Normalize historical volume keys to ensure visibility
-      const pts = (data.points || []).map((p: any) => ({
-        ...p,
-        total_volume: p.total_volume ?? p.volume ?? 0,
-        volume: p.volume ?? p.total_volume ?? 0
-      }));
-      setAllPoints(pts);
-    });
+    api.getChart(ticker)
+      .then(data => {
+        // Normalize historical volume keys to ensure visibility
+        const pts = (data.points || []).map((p: any) => ({
+          ...p,
+          total_volume: p.total_volume ?? p.volume ?? 0,
+          volume: p.volume ?? p.total_volume ?? 0
+        }));
+        setAllPoints(pts);
+      })
+      .catch(err => {
+        console.error('Failed to fetch chart data:', err);
+      });
   }, [ticker]);
 
   useEffect(() => {
     if (range === '1D') {
+      let isCancelled = false;
       setIntradayPoints([]);          // clear stale data on ticker/range change
+      setIntradayLoaded(false);
       setIntradayPrevClose(null);
-      api.getIntradayHistory(ticker).then(data => {
-        let cumVol = 0;
-        const pts = (data.points || []).map((p: any) => {
-          const v = p.volume ?? p.total_volume ?? 0;
-          cumVol += v;
-          return {
-            ...p,
-            close: p.close || p.price,
-            volume: v,                           // map to standard volume key
-            volumeSqrt: Math.sqrt(v),            // pre-calculate for chart
-            cumulative_volume: cumVol,
-            timestamp: new Date(p.timestamp).getTime()
-          };
+      api.getIntradayHistory(ticker)
+        .then(data => {
+          if (isCancelled) return;
+          let cumVol = 0;
+          const pts = (data.points || []).map((p: any) => {
+            const v = p.volume ?? p.total_volume ?? 0;
+            cumVol += v;
+            return {
+              ...p,
+              close: p.close || p.price,
+              volume: v,                           // map to standard volume key
+              volumeSqrt: Math.sqrt(v),            // pre-calculate for chart
+              cumulative_volume: cumVol,
+              timestamp: new Date(p.timestamp).getTime()
+            };
+          });
+          setIntradayPoints(pts);
+          // Store the authoritative prev_close from the API response
+          if (data.prev_close != null) {
+            setIntradayPrevClose(Number(data.prev_close));
+          }
+          setIntradayLoaded(true);
+        })
+        .catch(err => {
+          if (isCancelled) return;
+          console.error('Failed to fetch intraday history:', err);
+          setIntradayLoaded(true);
         });
-        setIntradayPoints(pts);
-        // Store the authoritative prev_close from the API response
-        if (data.prev_close != null) {
-          setIntradayPrevClose(Number(data.prev_close));
-        }
-      });
+      return () => {
+        isCancelled = true;
+      };
     }
   }, [ticker, range]);
 
+  // If 1D intraday returns no points (e.g., upstream rate limit / market holiday), fall back to recent daily history
+  const effectiveRange =
+    range === '1D' &&
+    intradayLoaded &&
+    intradayPoints.length === 0 &&
+    !(isLive && realtimeData[ticker]) &&
+    allPoints.length > 0
+      ? '7D'
+      : range;
+
   // Append live tick to base data
   const activePoints = useMemo(() => {
-    let baseData = range === '1D' ? intradayPoints : allPoints;
+    let baseData = effectiveRange === '1D' ? intradayPoints : allPoints;
 
-    if (range !== '1D') {
+    if (effectiveRange !== '1D') {
       const sliceMap: Record<string, number> = { '7D': 7, '1M': 30, '3M': 90, '6M': 180 };
-      baseData = baseData.slice(-(sliceMap[range] ?? 90));
+      baseData = baseData.slice(-(sliceMap[effectiveRange] ?? 90));
     }
 
     const liveTick = realtimeData[ticker];
@@ -111,17 +139,17 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
 
     const isMarketClosed = !isCrypto && (isWeekend || isBeforeOpen || isAfterClose);
 
-    const isNewDay = range !== '1D' && liveTime > lastPointTime && trade_date_str > lastPointDateStr && !isMarketClosed;
+    const isNewDay = effectiveRange !== '1D' && liveTime > lastPointTime && trade_date_str > lastPointDateStr && !isMarketClosed;
 
     const livePoint = {
       ...(lastPoint ?? {}),
       close: liveTick.price,
       prev_close: liveTick.prev_close ?? lastPoint?.prev_close,
       daily_return: liveTick.daily_return,
-      trade_date: range === '1D' ? liveTick.timestamp : trade_date_str,
+      trade_date: effectiveRange === '1D' ? liveTick.timestamp : trade_date_str,
       timestamp: new Date(liveTick.timestamp).getTime(),
-      volume: range === '1D' ? (lastPoint?.volume ?? 0) : (liveTick.volume ?? liveTick.volume_24h ?? (isNewDay ? 0 : lastPoint?.volume)),
-      volumeSqrt: range === '1D' ? Math.sqrt(liveTick.volume ?? liveTick.volume_24h ?? 0) : 0,
+      volume: effectiveRange === '1D' ? (lastPoint?.volume ?? 0) : (liveTick.volume ?? liveTick.volume_24h ?? (isNewDay ? 0 : lastPoint?.volume)),
+      volumeSqrt: effectiveRange === '1D' ? Math.sqrt(liveTick.volume ?? liveTick.volume_24h ?? 0) : 0,
       total_volume: liveTick.volume_24h ?? liveTick.volume ?? (isNewDay ? 0 : lastPoint?.total_volume),
       cumulative_volume: liveTick.volume_24h ?? (isNewDay ? 0 : lastPoint?.cumulative_volume),
       isLive: true
@@ -129,7 +157,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
 
     if (!lastPoint) return [livePoint];
 
-    if (range !== '1D') {
+    if (effectiveRange !== '1D') {
       if (isNewDay) {
         return [...baseData, livePoint];
       } else {
@@ -157,13 +185,13 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
     const newData = [...baseData];
     newData[newData.length - 1] = { ...newData[newData.length - 1], ...livePoint };
     return newData;
-  }, [allPoints, intradayPoints, range, realtimeData, ticker, isLive]);
+  }, [allPoints, intradayPoints, effectiveRange, realtimeData, ticker, isLive]);
 
   // `points` is a direct alias of activePoints (no extra render cycle)
   const points = activePoints;
   const referencePrice = useMemo(() => {
     if (points.length === 0) return null;
-    if (range !== '1D') return points[0]?.close;
+    if (effectiveRange !== '1D') return points[0]?.close;
     // Priority: API-provided prev_close (most reliable, ticker-specific)
     // → prev_close embedded in points → realtime feed → first candle close
     if (intradayPrevClose != null) return intradayPrevClose;
@@ -172,7 +200,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
     const rtPrev = realtimeData[ticker]?.prev_close;
     if (rtPrev && rtPrev > 0) return rtPrev;
     return points[0]?.close;
-  }, [points, range, ticker, realtimeData, intradayPrevClose]);
+  }, [points, effectiveRange, ticker, realtimeData, intradayPrevClose]);
 
   // Compute current price and performance vs prev_close for 1D view
   const currentPrice = useMemo(() => {
@@ -188,7 +216,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
   // Calculate % change for display
   const percentChangeForDisplay = useMemo(() => {
     if (!referencePrice || !currentPrice) {
-      if (range === '1D') {
+      if (effectiveRange === '1D') {
         // Fallback to realtime data or historical daily_return
         return realtimeData[ticker]?.daily_return ?? (points.length > 0 ? points[points.length - 1]?.daily_return : null);
       }
@@ -196,12 +224,12 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
     }
     const sign = currentPrice >= referencePrice ? 1 : -1;
     return sign * Math.abs(((currentPrice - referencePrice) / referencePrice) * 100);
-  }, [range, referencePrice, currentPrice, realtimeData, ticker, points]);
+  }, [effectiveRange, referencePrice, currentPrice, realtimeData, ticker, points]);
 
-  const comparisonText = range === '1D' ? 'vs prev close' : `vs ${range.toLowerCase()} ago`;
+  const comparisonText = effectiveRange === '1D' ? 'vs prev close' : `vs ${effectiveRange.toLowerCase()} ago`;
 
   const timeDomain = useMemo((): [number, number] | undefined => {
-    if (range !== '1D') return undefined;
+    if (effectiveRange !== '1D') return undefined;
 
     const isCrypto = ['BTC', 'ETH'].includes(ticker);
 
@@ -239,27 +267,33 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
       const end = new Date(`${dateStr}T16:00:00${offset}`).getTime();
       return [start, end];
     }
-  }, [range, ticker, points]);
+  }, [effectiveRange, ticker, points, intradayPoints]);
 
 
   // Build 1D chartData with crossover interpolation and two split-color fields
   const chartData = useMemo(() => {
-    if (range !== '1D' || !referencePrice) return points;
+    if (effectiveRange !== '1D' || !referencePrice) return points;
 
     const isCrypto = ['BTC', 'ETH'].includes(ticker);
     let targetDateET = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York' });
-    if (!isCrypto && intradayPoints && intradayPoints.length > 0) {
-      const lastHist = intradayPoints[intradayPoints.length - 1];
-      const t = lastHist.timestamp != null ? lastHist.timestamp : new Date(lastHist.trade_date || new Date()).getTime();
-      targetDateET = new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York' });
+    let targetDateUTC = new Date().toISOString().slice(0, 10);
+    if (points && points.length > 0) {
+      const refPoint = (!isCrypto && intradayPoints && intradayPoints.length > 0)
+        ? intradayPoints[intradayPoints.length - 1]
+        : points[points.length - 1];
+      const t = refPoint.timestamp != null ? refPoint.timestamp : new Date(refPoint.trade_date || new Date()).getTime();
+      if (isCrypto) {
+        targetDateUTC = new Date(t).toISOString().slice(0, 10);
+      } else {
+        targetDateET = new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York' });
+      }
     }
-    const todayUTC = new Date().toISOString().slice(0, 10);
     const todayOnly = points.filter((p: any) => {
       const t = p.timestamp != null ? p.timestamp : new Date(p.trade_date || p.timestamp).getTime();
       const dateStr = isCrypto
         ? new Date(t).toISOString().slice(0, 10)
         : new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York' });
-      return isCrypto ? dateStr === todayUTC : dateStr === targetDateET;
+      return isCrypto ? dateStr === targetDateUTC : dateStr === targetDateET;
     });
 
     const ref = referencePrice;
@@ -299,12 +333,12 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
     }
 
     return result;
-  }, [points, range, referencePrice, ticker]);
+  }, [points, effectiveRange, referencePrice, ticker, intradayPoints]);
 
 
 
   const xTickFormatter = (val: any) => {
-    if (range === '1D') {
+    if (effectiveRange === '1D') {
       const date = new Date(val);
       return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     }
@@ -327,7 +361,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
     const { cx, cy, payload, index, value, dataKey } = props;
 
     // Only render the pulsing dot on the very last active live tick for 1D chart
-    if (range !== '1D' || !payload.isLive || index !== chartData.length - 1 || value == null) {
+    if (effectiveRange !== '1D' || !payload.isLive || index !== chartData.length - 1 || value == null) {
       return <svg key={`empty-dot-${index}`}></svg>;
     }
 
@@ -368,7 +402,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
                   <button
                     key={r}
                     onClick={() => setRange(r)}
-                    className={`px-2.5 sm:px-3 py-1 text-[9px] sm:text-[10px] font-bold rounded-lg transition-all border whitespace-nowrap flex items-center gap-1.5 ${range === r
+                    className={`px-2.5 sm:px-3 py-1 text-[9px] sm:text-[10px] font-bold rounded-lg transition-all border whitespace-nowrap flex items-center gap-1.5 ${effectiveRange === r
                       ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 text-cream-50 border-coral-400/50 shadow-md shadow-ocean-600/20'
                       : 'bg-cream-100 dark:bg-ocean-800/70 text-ocean-800 dark:text-cream-200 border-cream-300 dark:border-ocean-700 hover:border-coral-400/50 hover:bg-cream-200/70 dark:hover:bg-ocean-800'
                       }`}
@@ -412,7 +446,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
             >
               <BarChart2 size={16} />
             </button>
-            {range !== '1D' && (
+            {effectiveRange !== '1D' && (
               <>
                 <button
                   onClick={() => setShowBB(!showBB)}
@@ -454,11 +488,11 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
         </div>
       </div>
 
-      <div className={`flex flex-col gap-4 ${isEmbedded ? 'flex-1 min-h-[400px]' : ''}`}>
+      <div className="flex flex-col gap-4 w-full">
         {/* Main Price Chart */}
-        <div className={`transition-all duration-500 ${showMACD ? 'h-[350px]' : (isEmbedded ? 'h-full flex-1' : 'h-[500px]')}`}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={range === '1D' && referencePrice ? chartData : points} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} syncId="priceChart">
+        <div className={`w-full transition-all duration-500 ${showMACD ? 'h-[350px]' : (isEmbedded ? 'h-[400px]' : 'h-[500px]')}`}>
+          <ResponsiveContainer width="100%" height={showMACD ? 350 : (isEmbedded ? 400 : 500)}>
+            <ComposedChart data={effectiveRange === '1D' && referencePrice ? chartData : points} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} syncId="priceChart">
               <defs>
                 <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#2274CD" stopOpacity={0.3} />
@@ -477,13 +511,13 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
               <CartesianGrid strokeDasharray="3 3" stroke="#134686" vertical={false} opacity={0.12} />
 
               <XAxis
-                dataKey={range === '1D' ? 'timestamp' : 'trade_date'}
-                type={range === '1D' ? 'number' : 'category'}
+                dataKey={effectiveRange === '1D' ? 'timestamp' : 'trade_date'}
+                type={effectiveRange === '1D' ? 'number' : 'category'}
                 domain={timeDomain}
                 allowDataOverflow={true}
                 tick={{ fontSize: 10, fill: '#64748b' }}
                 tickFormatter={xTickFormatter}
-                minTickGap={range === '1D' ? 60 : 30}
+                minTickGap={effectiveRange === '1D' ? 60 : 30}
                 hide={showMACD}
               />
 
@@ -505,7 +539,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
                 itemStyle={{ fontSize: '11px', color: '#e2e8f0' }}
                 labelStyle={{ color: '#94a3b8', fontSize: '10px', marginBottom: '4px', fontWeight: 600 }}
                 labelFormatter={(label) => {
-                  if (range === '1D') {
+                  if (effectiveRange === '1D') {
                     const date = new Date(label);
                     const dateStr = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
                     const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
@@ -528,7 +562,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
                   if (hidden.has(name)) return [null, null];
                   // Volume: reverse sqrt transform to show real share count
                   if (name === 'Volume') {
-                    if (range === '1D') {
+                    if (effectiveRange === '1D') {
                       const realVol = Math.round(value * value);
                       return [new Intl.NumberFormat('en-US', { notation: 'compact' }).format(realVol), 'Volume'];
                     } else {
@@ -545,20 +579,20 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
               {showVolume && (
                 <Bar
                   yAxisId="volume"
-                  dataKey={range === '1D' ? 'volumeSqrt' : 'total_volume'}
+                  dataKey={effectiveRange === '1D' ? 'volumeSqrt' : 'total_volume'}
                   name="Volume"
                   // Standardize to a vibrant Blue for all tickers, matching Apple's best look
                   fill="#3b82f6"
                   fillOpacity={0.4}
                   opacity={1}
-                  barSize={range === '1D' ? 2 : undefined}
+                  barSize={effectiveRange === '1D' ? 2 : undefined}
                   radius={[1, 1, 0, 0]}
                   isAnimationActive={false}
                 />
               )}
 
               {/* Reference Line for 1D View - always grey */}
-              {range === '1D' && referencePrice && (
+              {effectiveRange === '1D' && referencePrice && (
                 <ReferenceLine
                   yAxisId="left"
                   y={referencePrice}
@@ -577,7 +611,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
               )}
 
               {/* 1D: ocean blue fill above prev close, coral fill below - matched to split line */}
-              {range === '1D' && referencePrice && chartData.length > 0 && (
+              {effectiveRange === '1D' && referencePrice && chartData.length > 0 && (
                 <>
                   <Area
                     yAxisId="left" type="linear" dataKey="greenY"
@@ -595,7 +629,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
               )}
 
               {/* 1D price line: TWO separate series that meet exactly at crossover — ocean blue / coral */}
-              {range === '1D' && referencePrice ? (
+              {effectiveRange === '1D' && referencePrice ? (
                 <>
                   <Line
                     yAxisId="left" type="linear" dataKey="closeAbove"
@@ -622,7 +656,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
               )}
 
               {/* SMA 20 / SMA 50 + Bollinger Bands — all toggled together via the BB button */}
-              {range !== '1D' && showBB && (
+              {effectiveRange !== '1D' && showBB && (
                 <>
                   {/* SMA lines */}
                   <Line yAxisId="left" type="linear" dataKey="ma_20" name="SMA 20" stroke="#fbbf24" strokeWidth={1.5} dot={false} opacity={0.9} />
@@ -640,17 +674,17 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
         {/* MACD Chart (Synced) */}
         {showMACD && (
           <div className="h-[150px] animate-in fade-in slide-in-from-top-4 duration-300">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height={150}>
               <ComposedChart data={points} margin={{ top: 0, right: 0, left: 0, bottom: 0 }} syncId="priceChart">
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} opacity={0.1} />
                 <XAxis
-                  dataKey={range === '1D' ? 'timestamp' : 'trade_date'}
-                  type={range === '1D' ? 'number' : 'category'}
+                  dataKey={effectiveRange === '1D' ? 'timestamp' : 'trade_date'}
+                  type={effectiveRange === '1D' ? 'number' : 'category'}
                   domain={timeDomain}
                   allowDataOverflow={true}
                   tick={{ fontSize: 10, fill: '#64748b' }}
                   tickFormatter={xTickFormatter}
-                  minTickGap={range === '1D' ? 60 : 30}
+                  minTickGap={effectiveRange === '1D' ? 60 : 30}
                 />
                 <YAxis domain={['auto', 'auto']} fontSize={10} width={40} tickFormatter={(val) => val.toFixed(1)} stroke="#64748b" tickLine={false} axisLine={false} />
                 <Tooltip

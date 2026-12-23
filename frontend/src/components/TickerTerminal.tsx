@@ -133,7 +133,7 @@ export function TickerTerminal({ ticker, onTickerChange }: TickerTerminalProps) 
                 {activeTab === 'Summary' && (
                     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         {/* Left Column: Chart & News Feed */}
-                        <div className="xl:col-span-2 flex flex-col gap-6 w-full">
+                        <div className="xl:col-span-2 flex flex-col gap-6 w-full min-w-0">
                             <div className="bg-cream-50/90 dark:bg-ocean-900/50 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden p-1">
                                 <ChartSection ticker={ticker} onTickerChange={onTickerChange} isEmbedded={true} />
                             </div>
