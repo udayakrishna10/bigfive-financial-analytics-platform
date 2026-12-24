@@ -3,9 +3,11 @@ import { api } from '../services/api';
 
 interface SummaryStatisticsProps {
     ticker: string;
+    compact?: boolean;
+    columns?: 1 | 2;
 }
 
-export function SummaryStatistics({ ticker }: SummaryStatisticsProps) {
+export function SummaryStatistics({ ticker, compact = false, columns = 1 }: SummaryStatisticsProps) {
     const [stats, setStats] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
@@ -114,29 +116,42 @@ export function SummaryStatistics({ ticker }: SummaryStatisticsProps) {
     ];
 
     return (
-        <div className="bg-cream-50/95 dark:bg-ocean-900/50 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden h-full">
-            <div className="px-6 py-5 border-b border-cream-200 dark:border-ocean-800/60 flex justify-between items-center bg-cream-100/70 dark:bg-ocean-900/40">
-                <h3 className="font-black text-ocean-950 dark:text-cream-50 tracking-tight text-lg flex items-center gap-2">
-                    Statistics <span className="px-2 py-0.5 rounded-md bg-coral-500/15 text-coral-600 dark:text-coral-400 border border-coral-500/25 text-xs tracking-wider uppercase font-bold">Live</span>
+        <div className="bg-cream-50 dark:bg-ocean-900 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden h-full flex flex-col">
+            <div className={`${compact ? 'px-4 py-2' : 'px-5 py-3'} border-b border-cream-200 dark:border-ocean-800/60 flex justify-between items-center bg-cream-100/70 dark:bg-ocean-900/40 shrink-0`}>
+                <h3 className={`font-black text-ocean-950 dark:text-cream-50 tracking-tight ${compact ? 'text-sm' : 'text-base'} flex items-center gap-2`}>
+                    Statistics <span className="px-1.5 py-0.5 rounded-md bg-coral-500/15 text-coral-600 dark:text-coral-400 border border-coral-500/25 text-[10px] tracking-wider uppercase font-bold">Live</span>
                 </h3>
             </div>
 
-            <div className="p-0 flex-1 relative min-h-[400px]">
+            <div className="p-0 flex-1 min-h-0 relative flex flex-col">
                 {loading ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-cream-50/60 dark:bg-ocean-900/60 backdrop-blur-sm z-10 transition-all">
-                        <div className="flex flex-col items-center gap-3">
-                            <div className="w-6 h-6 border-2 border-coral-500 border-t-transparent rounded-full animate-spin" />
-                            <span className="text-xs font-bold text-ocean-700 dark:text-cream-300 uppercase tracking-widest">Loading Grid...</span>
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="w-5 h-5 border-2 border-coral-500 border-t-transparent rounded-full animate-spin" />
+                            <span className="text-[10px] font-bold text-ocean-700 dark:text-cream-300 uppercase tracking-widest">Loading Grid...</span>
                         </div>
                     </div>
-                ) : (
-                    <ul className="flex flex-col divide-y divide-cream-200 dark:divide-ocean-800/60">
+                ) : columns === 2 ? (
+                    <ul className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 px-5 py-2 flex-1 content-start">
                         {rightColData.map((item, idx) => (
-                            <li key={idx} className="flex justify-between items-center py-2.5 px-6 hover:bg-cream-100/80 dark:hover:bg-ocean-800/40 transition-colors group">
+                            <li key={idx} className="flex justify-between items-center py-2 border-b border-cream-200 dark:border-ocean-800/60 hover:bg-cream-100/80 dark:hover:bg-ocean-800/40 px-2 rounded transition-colors group">
                                 <span className="text-xs font-semibold text-ocean-700/75 dark:text-cream-300/70 group-hover:text-ocean-950 dark:group-hover:text-cream-100 transition-colors">
                                     {item.label}
                                 </span>
-                                <span className="text-sm font-bold text-ocean-950 dark:text-cream-50 tracking-tight font-mono">
+                                <span className="text-xs font-bold text-ocean-950 dark:text-cream-50 tracking-tight font-mono">
+                                    {item.value}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <ul className="flex-1 flex flex-col divide-y divide-cream-200 dark:divide-ocean-800/60">
+                        {rightColData.map((item, idx) => (
+                            <li key={idx} className={`flex-1 flex justify-between items-center ${compact ? 'py-1 px-4' : 'py-2 px-5'} hover:bg-cream-100/80 dark:hover:bg-ocean-800/40 transition-colors group`}>
+                                <span className={`${compact ? 'text-[11px]' : 'text-xs'} font-semibold text-ocean-700/75 dark:text-cream-300/70 group-hover:text-ocean-950 dark:group-hover:text-cream-100 transition-colors truncate pr-2`}>
+                                    {item.label}
+                                </span>
+                                <span className={`${compact ? 'text-xs' : 'text-sm'} font-bold text-ocean-950 dark:text-cream-50 tracking-tight font-mono shrink-0`}>
                                     {item.value}
                                 </span>
                             </li>

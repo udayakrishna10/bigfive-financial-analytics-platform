@@ -53,7 +53,7 @@ function normalizeArticle(item: any): NormalizedNewsItem | null {
     return { title, publisher, link, timeStr };
 }
 
-export function NewsList({ ticker }: { ticker: string }) {
+export function NewsList({ ticker, compact = false }: { ticker: string; compact?: boolean }) {
     const [news, setNews] = useState<NormalizedNewsItem[]>([]);
     const [sentimentSummary, setSentimentSummary] = useState<string>('');
     const [loading, setLoading] = useState(true);
@@ -120,59 +120,61 @@ export function NewsList({ ticker }: { ticker: string }) {
         };
     }, [ticker]);
 
+    const displayedNews = compact ? news.slice(0, 4) : news;
+
     return (
-        <div className="bg-cream-50/95 dark:bg-ocean-900/50 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden flex flex-col h-full">
-            <div className="px-6 py-4 border-b border-cream-200 dark:border-ocean-800/60 flex justify-between items-center bg-cream-100/70 dark:bg-ocean-900/40 shrink-0">
-                <h3 className="font-black text-ocean-950 dark:text-cream-50 tracking-tight text-lg flex items-center gap-2">
+        <div className="bg-cream-50 dark:bg-ocean-900 rounded-2xl border border-cream-300 dark:border-ocean-800 shadow-sm overflow-hidden flex flex-col h-full">
+            <div className={`${compact ? 'px-4 py-2' : 'px-5 py-3'} border-b border-cream-200 dark:border-ocean-800/60 flex justify-between items-center bg-cream-100/70 dark:bg-ocean-900/40 shrink-0`}>
+                <h3 className={`font-black text-ocean-950 dark:text-cream-50 tracking-tight ${compact ? 'text-sm' : 'text-base'} flex items-center gap-2`}>
                     News & Analysis
                 </h3>
-                <span className="text-xs font-bold text-coral-600 dark:text-coral-400">
+                <span className="text-[11px] font-bold text-coral-600 dark:text-coral-400">
                     {ticker} Live Feed
                 </span>
             </div>
 
-            <div className="flex-1 overflow-y-auto custom-scrollbar relative min-h-[260px] p-3 space-y-3">
+            <div className={`flex-1 min-h-0 ${compact ? 'overflow-hidden p-2 space-y-1.5 flex flex-col' : 'overflow-y-auto custom-scrollbar p-3 space-y-2.5'} relative`}>
                 {loading ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-cream-50/60 dark:bg-ocean-900/60 backdrop-blur-sm z-10 transition-all">
-                        <div className="flex flex-col items-center gap-3">
-                            <div className="w-6 h-6 border-2 border-coral-500 border-t-transparent rounded-full animate-spin" />
-                            <span className="text-xs font-bold text-ocean-700 dark:text-cream-300 uppercase tracking-widest">Loading Live Headlines...</span>
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="w-5 h-5 border-2 border-coral-500 border-t-transparent rounded-full animate-spin" />
+                            <span className="text-[10px] font-bold text-ocean-700 dark:text-cream-300 uppercase tracking-widest">Loading Live Headlines...</span>
                         </div>
                     </div>
                 ) : (
                     <>
                         {sentimentSummary && (
-                            <div className="bg-ocean-50 dark:bg-ocean-900 border border-ocean-200/80 dark:border-ocean-700/60 p-3 rounded-xl shadow-sm">
-                                <div className="flex items-center gap-1.5 text-ocean-700 dark:text-coral-400 mb-1">
-                                    <div className="p-1 bg-coral-500/15 text-coral-600 dark:text-coral-400 rounded-md border border-coral-500/20">
-                                        <Quote size={10} />
+                            <div className={`bg-ocean-50 dark:bg-ocean-950/60 border border-ocean-200/80 dark:border-ocean-700/60 ${compact ? 'p-2' : 'p-3'} rounded-xl shrink-0`}>
+                                <div className="flex items-center gap-1.5 text-ocean-700 dark:text-coral-400 mb-0.5">
+                                    <div className="p-0.5 bg-coral-500/15 text-coral-600 dark:text-coral-400 rounded border border-coral-500/20">
+                                        <Quote size={9} />
                                     </div>
-                                    <span className="text-[10px] font-black uppercase tracking-wider">AI Consensus • {ticker}</span>
+                                    <span className="text-[9px] font-black uppercase tracking-wider">AI Consensus • {ticker}</span>
                                 </div>
-                                <p className="text-ocean-900 dark:text-cream-100 italic text-xs leading-relaxed font-medium">
+                                <p className={`text-ocean-900 dark:text-cream-100 italic ${compact ? 'text-[11px] leading-snug line-clamp-2' : 'text-xs leading-relaxed'} font-medium`}>
                                     "{sentimentSummary}"
                                 </p>
                             </div>
                         )}
 
-                        {news.length > 0 ? (
-                            <ul className="flex flex-col divide-y divide-cream-200 dark:divide-ocean-800/60">
-                                {news.map((item, idx) => (
-                                    <li key={idx}>
+                        {displayedNews.length > 0 ? (
+                            <ul className={`flex flex-col divide-y divide-cream-200 dark:divide-ocean-800/60 ${compact ? 'flex-1 min-h-0 overflow-hidden' : ''}`}>
+                                {displayedNews.map((item, idx) => (
+                                    <li key={idx} className={compact ? 'flex-1 flex items-center' : ''}>
                                         <a
                                             href={item.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex flex-col gap-1.5 p-3 rounded-xl hover:bg-cream-100/80 dark:hover:bg-ocean-800/40 transition-colors group cursor-pointer block"
+                                            className={`w-full ${compact ? 'flex items-center justify-between gap-3 py-1 px-2 rounded-lg' : 'flex flex-col gap-1 p-2.5 rounded-xl'} hover:bg-cream-100/80 dark:hover:bg-ocean-800/40 transition-colors group cursor-pointer`}
                                         >
-                                            <h4 className="text-sm font-bold text-ocean-950 dark:text-cream-100 tracking-tight group-hover:text-ocean-600 dark:group-hover:text-coral-400 transition-colors leading-snug">
+                                            <h4 className={`${compact ? 'text-xs line-clamp-1 flex-1' : 'text-sm leading-snug'} font-bold text-ocean-950 dark:text-cream-100 tracking-tight group-hover:text-ocean-600 dark:group-hover:text-coral-400 transition-colors`}>
                                                 {item.title}
                                             </h4>
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-[10px] font-bold text-coral-600 dark:text-coral-400 uppercase tracking-widest truncate max-w-[160px]">
+                                            <div className="flex items-center gap-1.5 shrink-0">
+                                                <span className="text-[9px] font-bold text-coral-600 dark:text-coral-400 uppercase tracking-wider truncate max-w-[110px]">
                                                     {item.publisher}
                                                 </span>
-                                                <span className="text-[10px] text-ocean-600/60 dark:text-cream-400/60 font-medium whitespace-nowrap">
+                                                <span className="text-[9px] text-ocean-600/60 dark:text-cream-400/60 font-medium whitespace-nowrap">
                                                     • {item.timeStr}
                                                 </span>
                                             </div>
@@ -181,8 +183,8 @@ export function NewsList({ ticker }: { ticker: string }) {
                                 ))}
                             </ul>
                         ) : (
-                            <div className="flex items-center justify-center h-40">
-                                <span className="text-sm font-medium text-ocean-700/60 dark:text-cream-300/60">No recent news found for {ticker}.</span>
+                            <div className="flex items-center justify-center flex-1">
+                                <span className="text-xs font-medium text-ocean-700/60 dark:text-cream-300/60">No recent news found for {ticker}.</span>
                             </div>
                         )}
                     </>

@@ -42,7 +42,7 @@ export default function App() {
 
   return (
     <RealtimeProvider>
-      <div className="min-h-screen bg-cream-100 dark:bg-ocean-950 text-ocean-950 dark:text-cream-100 flex overflow-hidden relative">
+      <div className={`min-h-screen ${activeTab === 'analytics' ? 'lg:h-screen' : ''} bg-cream-100 dark:bg-ocean-950 text-ocean-950 dark:text-cream-100 flex overflow-hidden relative`}>
         {/* Sonner for stylish toast notifications */}
         <Toaster position="top-right" theme="dark" />
 
@@ -51,9 +51,9 @@ export default function App() {
           <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         </div>
 
-        <main className="flex-1 flex flex-col min-w-0 relative bg-cream-100 dark:bg-ocean-950">
+        <main className="flex-1 flex flex-col min-w-0 min-h-0 relative bg-cream-100 dark:bg-ocean-950">
           {/* Header - Blue, Cream & Coral Touch */}
-          <header className="h-14 border-b border-cream-300/80 dark:border-ocean-800/60 bg-cream-50 dark:bg-ocean-900 flex items-center justify-between px-4 md:px-6 z-20 shadow-sm shadow-ocean-900/5 sticky top-0">
+          <header className="h-14 shrink-0 border-b border-cream-300/80 dark:border-ocean-800/60 bg-cream-50 dark:bg-ocean-900 flex items-center justify-between px-4 md:px-6 z-20 shadow-sm shadow-ocean-900/5 sticky top-0">
             {/* Mobile Center Branding */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden">
               <h1 className="font-black tracking-tighter text-2xl text-ocean-800 dark:text-cream-50">
@@ -72,10 +72,14 @@ export default function App() {
 
           {/* Scrollable Content Area */}
           <div className={`flex-1 p-4 pb-32 md:p-5 md:pb-16 overflow-y-auto custom-scrollbar ${
-            activeTab === 'dashboard' ? 'lg:overflow-hidden lg:h-[calc(100vh-164px)] lg:pb-12' : ''
+            activeTab === 'dashboard'
+              ? 'lg:overflow-hidden lg:h-[calc(100vh-164px)] lg:pb-12'
+              : activeTab === 'analytics'
+                ? 'lg:overflow-hidden lg:min-h-0 lg:pt-3 lg:px-5 lg:pb-12'
+                : ''
           }`}>
-            <div className={`max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-2 duration-500 ${
-              activeTab === 'dashboard' ? 'lg:h-full lg:flex lg:flex-col' : ''
+            <div className={`w-full max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-2 duration-500 ${
+              activeTab === 'dashboard' || activeTab === 'analytics' ? 'lg:h-full lg:min-h-0 lg:flex lg:flex-col' : ''
             }`}>
               {renderContent()}
             </div>

@@ -253,35 +253,35 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     }
 
     return (
-        <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
-            <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-black text-ocean-800 dark:text-cream-50">
+        <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-3.5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm">
+            <div className="flex justify-between items-center mb-2.5">
+                <h2 className="text-base font-black text-ocean-800 dark:text-cream-50">
                     {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
                 </h2>
-                <div className="text-xs font-mono font-bold text-ocean-700 dark:text-cream-300 bg-cream-200/80 dark:bg-ocean-800/80 px-2.5 py-1 rounded-lg border border-cream-300 dark:border-ocean-700 flex items-center gap-1.5">
-                    <BarChart3 size={14} className="text-coral-500" /> LIVE BIGQUERY
+                <div className="text-[10px] font-mono font-bold text-ocean-700 dark:text-cream-300 bg-cream-200/80 dark:bg-ocean-800/80 px-2 py-0.5 rounded-lg border border-cream-300 dark:border-ocean-700 flex items-center gap-1.5">
+                    <BarChart3 size={12} className="text-coral-500" /> LIVE BIGQUERY
                 </div>
             </div>
 
-            <div className={`grid gap-4 ${ticker ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5'}`}>
+            <div className={`grid gap-3 ${ticker ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5'}`}>
                 {filteredFundamentals.map(fund => (
-                    <div key={fund.ticker} className="bg-cream-50/95 dark:bg-ocean-900/60 border border-cream-300/90 dark:border-ocean-700/60 rounded-xl p-4 hover:shadow-md hover:border-coral-400/50 transition-all">
+                    <div key={fund.ticker} className="bg-cream-50/95 dark:bg-ocean-900/60 border border-cream-300/90 dark:border-ocean-700/60 rounded-xl p-3 hover:shadow-md hover:border-coral-400/50 transition-all">
                         {!ticker && (
-                            <div className="flex items-center gap-2 mb-4 border-b border-cream-300 dark:border-ocean-800 pb-2">
+                            <div className="flex items-center gap-2 mb-3 border-b border-cream-300 dark:border-ocean-800 pb-2">
                                 {getLogo(fund.ticker) && (
-                                    <img src={getLogo(fund.ticker) || ''} alt="" className="w-6 h-6 object-contain" />
+                                    <img src={getLogo(fund.ticker) || ''} alt="" className="w-5 h-5 object-contain" />
                                 )}
                                 <span className="font-bold text-ocean-950 dark:text-cream-100">{fund.ticker}</span>
                             </div>
                         )}
 
-                        <div className={ticker ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6' : 'space-y-4'}>
+                        <div className={ticker ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4' : 'space-y-3'}>
                             {/* Valuation & Size block */}
                             <div>
                                 <div className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-wider mb-2 border-b border-indigo-100 dark:border-indigo-500/20 pb-1">
                                     Valuation & Size
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Banknote size={10} className="text-emerald-400" /> Market Cap</span><span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{formatCurrency(fund.marketCap)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Briefcase size={10} className="text-emerald-500" /> Ent Value</span><span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{formatCurrency(fund.enterpriseValue)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Users size={10} className="text-blue-400" /> Shares Out</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatCurrency(fund.impliedSharesOutstanding).replace('$', '')}</span></div>
@@ -301,7 +301,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                                 <div className={`text-[10px] font-bold text-emerald-500 dark:text-emerald-400 uppercase tracking-wider mb-2 border-b border-emerald-100 dark:border-emerald-500/20 pb-1 ${!ticker && 'mt-3'}`}>
                                     Financials & Profitability
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Banknote size={10} className="text-emerald-400" /> Revenue</span><span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{formatCurrency(fund.totalRevenue)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><DollarSign size={10} className="text-teal-400" /> Gross Profit</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatCurrency(fund.grossProfits)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Activity size={10} className="text-indigo-400" /> EBITDA</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatCurrency(fund.ebitda)}</span></div>
@@ -321,7 +321,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                                 <div className={`text-[10px] font-bold text-rose-500 dark:text-rose-400 uppercase tracking-wider mb-2 border-b border-rose-100 dark:border-rose-500/20 pb-1 ${!ticker && 'mt-3'}`}>
                                     Health & Cash
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Banknote size={10} className="text-emerald-400" /> Total Cash</span><span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{formatCurrency(fund.totalCash)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Wallet size={10} className="text-rose-400" /> Total Debt</span><span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">{formatCurrency(fund.totalDebt)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Activity size={10} className="text-blue-400" /> Op Cashflw</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatCurrency(fund.operatingCashflow)}</span></div>
@@ -338,7 +338,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                                 <div className={`text-[10px] font-bold text-amber-500 dark:text-amber-400 uppercase tracking-wider mb-2 border-b border-amber-100 dark:border-amber-500/20 pb-1 ${!ticker && 'mt-3'}`}>
                                     Wall Street & Markets
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><Activity size={10} className="text-orange-400" /> Beta</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatDecimal(fund.beta)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><LineChart size={10} className="text-red-400" /> Short Float</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatPercent(fund.shortPercentOfFloat)}</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><TrendingDown size={10} className="text-red-500" /> Short Ratio</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{formatDecimal(fund.shortRatio)}</span></div>
@@ -357,7 +357,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                                 <div className={`text-[10px] font-bold text-violet-500 dark:text-violet-400 uppercase tracking-wider mb-2 border-b border-violet-100 dark:border-violet-500/20 pb-1 ${!ticker && 'mt-3'}`}>
                                     Governance & Price Action
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><ShieldCheck size={10} className="text-violet-400" /> Overall Risk</span><span className={`text-[11px] ${getIndicatorColor('overallRisk', fund.overallRisk)}`}>{fund.overallRisk || 'N/A'}/10</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><ShieldCheck size={10} className="text-violet-400" /> Audit Risk</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{fund.auditRisk || 'N/A'}/10</span></div>
                                     <div className="flex justify-between items-center"><span className="text-[11px] font-medium text-slate-500 flex items-center gap-1"><ShieldCheck size={10} className="text-violet-400" /> Board Risk</span><span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">{fund.boardRisk || 'N/A'}/10</span></div>
@@ -378,7 +378,7 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
                             </div>
                         </div>
 
-                        <div className="mt-5 text-[9px] text-right text-slate-400 border-t border-gray-100 dark:border-slate-700/60 pt-2">{new Date(fund.updated_at).toLocaleDateString()}
+                        <div className="mt-2.5 text-[9px] text-right text-slate-400 border-t border-gray-100 dark:border-slate-700/60 pt-1.5">{new Date(fund.updated_at).toLocaleDateString()}
                         </div>
                     </div>
                 ))}
