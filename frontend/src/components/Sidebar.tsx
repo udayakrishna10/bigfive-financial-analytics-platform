@@ -42,7 +42,7 @@ export const Sidebar = ({ activeTab, setActiveTab, onClose }: SidebarProps) => {
       </button>
 
       <div className={`px-4 py-6 mb-4 flex items-center ${isCollapsed ? 'justify-center' : ''}`}>
-        <h1 className={`font-black tracking-tighter bg-gradient-to-r from-ocean-900 via-ocean-700 to-coral-600 dark:from-cream-50 dark:via-ocean-200 dark:to-coral-400 bg-clip-text text-transparent transition-all ${isCollapsed ? 'text-xs' : 'text-3xl'}`}>
+        <h1 className={`font-black tracking-tighter text-ocean-900 dark:text-cream-50 transition-all ${isCollapsed ? 'text-xs' : 'text-3xl'}`}>
           BigFive
         </h1>
       </div>
@@ -60,7 +60,7 @@ export const Sidebar = ({ activeTab, setActiveTab, onClose }: SidebarProps) => {
                 if (onClose) onClose();
               }}
               className={`w-full flex items-center ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-4'} py-3 rounded-2xl transition-all duration-200 group relative ${isActive
-                ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 dark:from-ocean-700 dark:to-ocean-800 text-cream-50 shadow-md shadow-ocean-600/20 border border-ocean-500/30'
+                ? 'bg-ocean-600 dark:bg-ocean-700 text-cream-50 shadow-md shadow-ocean-600/20 border border-ocean-500/30'
                 : 'text-ocean-800/75 dark:text-cream-200/70 hover:text-ocean-950 dark:hover:text-cream-50 hover:bg-cream-200/70 dark:hover:bg-ocean-900/60'
                 }`}
               title={isCollapsed ? item.label : undefined}

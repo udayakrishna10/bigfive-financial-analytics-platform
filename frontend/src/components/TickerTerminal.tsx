@@ -47,7 +47,7 @@ export function TickerTerminal({ ticker, onTickerChange }: TickerTerminalProps) 
                             onClick={() => onTickerChange(t)}
                             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black transition-all border ${
                                 isSelected
-                                    ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 text-cream-50 border-coral-400/60 shadow-md shadow-ocean-600/20'
+                                    ? 'bg-ocean-600 text-cream-50 border-coral-400/60 shadow-md shadow-ocean-600/20'
                                     : 'bg-cream-50/90 dark:bg-ocean-900/50 text-ocean-800 dark:text-cream-200 border-cream-300 dark:border-ocean-800 hover:border-coral-400/60 hover:bg-cream-100'
                             }`}
                         >
@@ -60,8 +60,7 @@ export function TickerTerminal({ ticker, onTickerChange }: TickerTerminalProps) 
             </div>
 
             {/* 1. Header Region - Blue, Cream & Coral Touch */}
-            <div className="bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-6 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-md shadow-ocean-900/5 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 relative overflow-hidden">
-                <div className={`absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl opacity-15 pointer-events-none ${isPositive ? 'bg-ocean-500' : 'bg-coral-500'}`} />
+            <div className="bg-cream-50 dark:bg-ocean-900 p-6 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-md shadow-ocean-900/5 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 relative overflow-hidden">
 
                 <div className="relative z-10 flex gap-4 items-center">
                     {getLogo(ticker) && (
@@ -122,7 +121,7 @@ export function TickerTerminal({ ticker, onTickerChange }: TickerTerminalProps) 
                     >
                         {tab}
                         {activeTab === tab && (
-                            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-ocean-600 to-coral-500 rounded-t-full" />
+                            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-coral-500 rounded-t-full" />
                         )}
                     </button>
                 ))}

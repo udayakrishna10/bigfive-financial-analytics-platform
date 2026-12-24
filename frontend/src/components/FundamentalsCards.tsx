@@ -195,14 +195,13 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
         return (
             <>
                 {/* Key Fundamentals Title / Header Card */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0 z-10">
-                    <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+                <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0 z-10">
                     <div className="relative flex items-center justify-between gap-2 z-10">
                         <div className="flex items-center gap-1.5">
                             <div className="p-1 bg-ocean-500/10 rounded-lg border border-ocean-500/20">
                                 <BarChart3 className="text-coral-500 dark:text-coral-400" size={14} />
                             </div>
-                            <h2 className="text-sm font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Key Fundamentals</h2>
+                            <h2 className="text-sm font-black text-ocean-800 dark:text-cream-50">Key Fundamentals</h2>
                         </div>
                         <span className="text-[9px] text-ocean-700 dark:text-cream-300 font-mono font-bold border border-cream-300 dark:border-ocean-700 px-1.5 py-0.5 rounded-lg bg-cream-100 dark:bg-ocean-800">
                             BigQuery
@@ -254,9 +253,9 @@ export const FundamentalsCards: React.FC<{ ticker?: string; compact?: boolean }>
     }
 
     return (
-        <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
+        <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5">
             <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+                <h2 className="text-xl font-black text-ocean-800 dark:text-cream-50">
                     {ticker ? `${ticker} Key Fundamentals & Analysis` : 'Valuation Fundamentals'}
                 </h2>
                 <div className="text-xs font-mono font-bold text-ocean-700 dark:text-cream-300 bg-cream-200/80 dark:bg-ocean-800/80 px-2.5 py-1 rounded-lg border border-cream-300 dark:border-ocean-700 flex items-center gap-1.5">

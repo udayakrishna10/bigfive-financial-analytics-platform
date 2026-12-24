@@ -107,11 +107,10 @@ export const EconomicIndicators: React.FC = () => {
 
     return (
         <div className="flex flex-col h-full space-y-4">
-            {/* Header Section with Blue, Cream & Coral Gradient Background */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-3.5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
-                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+            {/* Header Section */}
+            <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-3.5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
                 <div className="relative flex justify-between items-center">
-                    <h1 className="text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+                    <h1 className="text-lg font-black text-ocean-800 dark:text-cream-50">
                         Economic Dashboard
                     </h1>
                     <div className="text-[10px] font-mono font-bold text-ocean-800 dark:text-cream-200 bg-cream-100 dark:bg-ocean-800 px-2.5 py-0.5 rounded-lg border border-cream-300 dark:border-ocean-700">
@@ -167,19 +166,13 @@ export const EconomicIndicators: React.FC = () => {
                             {indicator.history && indicator.history.length > 0 ? (
                                 <ResponsiveContainer width="100%" height="100%">
                                     <AreaChart data={indicator.history} margin={{ top: 5, right: 0, left: 0, bottom: 0 }}>
-                                        <defs>
-                                            <linearGradient id={`colorValue-${indicator.series_id}`} x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="5%" stopColor={indicator.change_pct >= 0 ? "#2274CD" : "#F96144"} stopOpacity={0.3} />
-                                                <stop offset="95%" stopColor={indicator.change_pct >= 0 ? "#2274CD" : "#F96144"} stopOpacity={0} />
-                                            </linearGradient>
-                                        </defs>
                                         <Area
                                             type="monotone"
                                             dataKey="value"
                                             stroke={indicator.change_pct >= 0 ? "#2274CD" : "#F96144"}
                                             strokeWidth={2.5}
-                                            fillOpacity={1}
-                                            fill={`url(#colorValue-${indicator.series_id})`}
+                                            fillOpacity={0.12}
+                                            fill={indicator.change_pct >= 0 ? "#2274CD" : "#F96144"}
                                             isAnimationActive={true}
                                         />
                                         <XAxis dataKey="date" hide />

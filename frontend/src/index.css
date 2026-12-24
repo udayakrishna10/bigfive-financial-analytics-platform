@@ -18,26 +18,24 @@
   body {
     @apply antialiased text-ocean-950 dark:text-cream-100;
     font-family: 'Inter', sans-serif;
-    background: radial-gradient(circle at top left, #FDFBF7 0%, #FAF6EE 55%, #F3ECE0 100%);
-    transition: background 0.3s ease, color 0.3s ease;
+    background-color: #FAF6EE;
+    transition: background-color 0.3s ease, color 0.3s ease;
     --volume-color: #2274CD; /* Ocean blue for light mode volume bars */
   }
 
   /* Dark mode background - Deep Nautical Blue with warm cream text */
   .dark body {
-    background: radial-gradient(circle at top left, #0D2B52 0%, #071932 60%, #041022 100%);
+    background-color: #071932;
     --volume-color: #4B96E4; /* Luminous ocean blue for dark mode */
   }
 
-  /* Subtle editorial dot/grid texture */
+  /* Clean flat surface (no gradient pattern) */
   .bg-grid-pattern {
-    background-image: radial-gradient(rgba(23, 89, 168, 0.08) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: none;
   }
 
   .dark .bg-grid-pattern {
-    background-image: radial-gradient(rgba(250, 246, 238, 0.06) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: none;
   }
 
   /* Smooth scrollbars with cream & blue-coral styling */

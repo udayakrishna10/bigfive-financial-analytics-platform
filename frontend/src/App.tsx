@@ -46,21 +46,17 @@ export default function App() {
         {/* Sonner for stylish toast notifications */}
         <Toaster position="top-right" theme="dark" />
 
-        {/* Ambient Blue & Coral Touch Background Glows */}
-        <div className="pointer-events-none fixed -top-32 -left-32 w-96 h-96 rounded-full bg-ocean-500/10 dark:bg-ocean-400/10 blur-3xl z-0" />
-        <div className="pointer-events-none fixed top-1/4 -right-32 w-80 h-80 rounded-full bg-coral-500/10 dark:bg-coral-500/10 blur-3xl z-0" />
-
         {/* Desktop Navigation */}
         <div className="hidden md:flex z-30">
           <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         </div>
 
-        <main className="flex-1 flex flex-col min-w-0 relative bg-gradient-to-br from-cream-50 via-cream-100 to-cream-200/70 dark:from-ocean-950 dark:via-ocean-900/90 dark:to-ocean-950">
+        <main className="flex-1 flex flex-col min-w-0 relative bg-cream-100 dark:bg-ocean-950">
           {/* Header - Blue, Cream & Coral Touch */}
-          <header className="h-14 border-b border-cream-300/80 dark:border-ocean-800/60 bg-cream-50/85 dark:bg-ocean-900/60 backdrop-blur-2xl flex items-center justify-between px-4 md:px-6 z-20 shadow-sm shadow-ocean-900/5 sticky top-0">
+          <header className="h-14 border-b border-cream-300/80 dark:border-ocean-800/60 bg-cream-50 dark:bg-ocean-900 flex items-center justify-between px-4 md:px-6 z-20 shadow-sm shadow-ocean-900/5 sticky top-0">
             {/* Mobile Center Branding */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden">
-              <h1 className="font-black tracking-tighter text-2xl bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+              <h1 className="font-black tracking-tighter text-2xl text-ocean-800 dark:text-cream-50">
                 BigFive
               </h1>
             </div>
@@ -92,14 +88,14 @@ export default function App() {
         {/* Global Fixed Footer - Blue, Cream & Coral Touch */}
         <footer className="fixed bottom-0 w-full py-2.5 bg-cream-50/95 dark:bg-ocean-950/95 backdrop-blur-3xl border-t border-cream-300/80 dark:border-ocean-800/60 flex items-center justify-center shrink-0 z-50">
           <div className="w-full max-w-7xl px-4 flex items-center justify-center gap-4 sm:gap-6">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-ocean-500/30 to-coral-500/50" />
+            <div className="h-px flex-1 bg-cream-300 dark:bg-ocean-800" />
             <p className="text-[8.5px] sm:text-[10px] text-ocean-800/70 dark:text-cream-300/70 font-bold uppercase tracking-[0.2em] sm:tracking-[0.5em] flex items-center gap-1.5 sm:gap-3 whitespace-nowrap">
               Designed & Built by
-              <a href="https://www.linkedin.com/in/udayakrishnakaranam10" target="_blank" rel="noreferrer" className="bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-200 dark:to-coral-400 bg-clip-text text-transparent font-black transition-all hover:scale-105 cursor-pointer">
+              <a href="https://www.linkedin.com/in/udayakrishnakaranam10" target="_blank" rel="noreferrer" className="text-ocean-800 dark:text-cream-50 hover:text-coral-500 dark:hover:text-coral-400 font-black transition-all hover:scale-105 cursor-pointer">
                 Udaya Krishna Karanam
               </a>
             </p>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-ocean-500/30 to-coral-500/50" />
+            <div className="h-px flex-1 bg-cream-300 dark:bg-ocean-800" />
           </div>
         </footer>
       </div>

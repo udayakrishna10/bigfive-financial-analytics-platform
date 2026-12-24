@@ -24,15 +24,14 @@ export const CryptoNews = () => {
 
     return (
         <div className="flex flex-col h-full space-y-4">
-            {/* Header with Blue, Cream & Coral Gradient Background */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-coral-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
-                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+            {/* Header */}
+            <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
                 <div className="relative flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                         <div className="p-1.5 bg-coral-500/15 rounded-xl border border-coral-500/25">
                             <Bitcoin className="text-coral-500 dark:text-coral-400" size={18} />
                         </div>
-                        <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Crypto Pulse</h2>
+                        <h2 className="text-xl font-black text-ocean-800 dark:text-cream-50">Crypto Pulse</h2>
                     </div>
                     <span className="text-[10px] text-ocean-800 dark:text-cream-200 font-mono font-bold border border-cream-300 dark:border-ocean-700 px-2.5 py-0.5 rounded-lg bg-cream-100 dark:bg-ocean-800">
                         BTC + ETH
@@ -47,7 +46,7 @@ export const CryptoNews = () => {
             ) : (
                 <div className="flex-1 overflow-auto space-y-4">
                     {/* AI Consensus Card */}
-                    <div className="bg-gradient-to-br from-ocean-50 via-cream-50 to-coral-50/70 dark:from-ocean-900/80 dark:via-ocean-900/60 dark:to-coral-950/30 border border-ocean-200 dark:border-ocean-700/60 p-4 rounded-2xl backdrop-blur-md relative overflow-hidden group shadow-md flex-shrink-0">
+                    <div className="bg-ocean-50 dark:bg-ocean-900 border border-ocean-200 dark:border-ocean-700/60 p-4 rounded-2xl relative overflow-hidden group shadow-md flex-shrink-0">
                         <div className="relative flex flex-col gap-3">
                             <div className="flex items-center gap-2 text-ocean-700 dark:text-coral-400">
                                 <div className="p-1.5 bg-coral-500/15 text-coral-600 dark:text-coral-400 rounded-lg border border-coral-500/20">

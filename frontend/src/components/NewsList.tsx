@@ -142,7 +142,7 @@ export function NewsList({ ticker }: { ticker: string }) {
                 ) : (
                     <>
                         {sentimentSummary && (
-                            <div className="bg-gradient-to-br from-ocean-50 via-cream-50 to-coral-50/60 dark:from-ocean-900/80 dark:via-ocean-900/60 dark:to-coral-950/30 border border-ocean-200/80 dark:border-ocean-700/60 p-3 rounded-xl shadow-sm">
+                            <div className="bg-ocean-50 dark:bg-ocean-900 border border-ocean-200/80 dark:border-ocean-700/60 p-3 rounded-xl shadow-sm">
                                 <div className="flex items-center gap-1.5 text-ocean-700 dark:text-coral-400 mb-1">
                                     <div className="p-1 bg-coral-500/15 text-coral-600 dark:text-coral-400 rounded-md border border-coral-500/20">
                                         <Quote size={10} />

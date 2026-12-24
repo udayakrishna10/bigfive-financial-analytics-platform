@@ -24,12 +24,11 @@ export const AIChat = () => {
 
   return (
     <div className="flex flex-col h-full space-y-4">
-      {/* Header - Blue, Cream & Coral Touch */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
-        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+      {/* Header */}
+      <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
         <div className="relative flex justify-between items-start">
           <div>
-            <h2 className="text-xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">AI Market Assistant</h2>
+            <h2 className="text-xl font-black text-ocean-800 dark:text-cream-50">AI Market Assistant</h2>
             <p className="text-ocean-700/80 dark:text-cream-300/70 text-xs font-medium mt-0.5">Your data-grounded copilot for technicals, macro, and news</p>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 bg-coral-500/10 rounded-lg border border-coral-500/25">
@@ -56,7 +55,7 @@ export const AIChat = () => {
             onChange={e => setQ(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && ask()}
           />
-          <button onClick={ask} className="absolute right-3 top-3 p-1.5 rounded-lg bg-gradient-to-r from-ocean-600 to-coral-500 text-cream-50 hover:opacity-90 transition-opacity shadow-sm">
+          <button onClick={ask} className="absolute right-3 top-3 p-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-cream-50 transition-colors shadow-sm">
             {loading ? <Loader2 className="animate-spin" size={18} /> : <Send size={18} />}
           </button>
         </div>

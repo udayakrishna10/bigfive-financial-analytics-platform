@@ -384,8 +384,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 border border-cream-300 dark:border-ocean-800/70 p-4 md:p-5 rounded-2xl backdrop-blur-xl shadow-lg shadow-ocean-900/5">
-      <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+    <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 border border-cream-300 dark:border-ocean-800/70 p-4 md:p-5 rounded-2xl shadow-lg shadow-ocean-900/5">
       <div className="relative flex flex-col xl:flex-row justify-between items-start mb-5 gap-5">
 
         {/* Left Side: Branding + Time + Price */}
@@ -394,7 +393,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
           <div className="flex items-start md:items-center gap-3 shrink-0 min-w-0">
             {getLogo(ticker) && <img src={getLogo(ticker) || ""} alt={ticker} className="w-10 h-10 object-contain shrink-0 mt-1 sm:mt-0" />}
             <div className="flex flex-col min-w-0">
-              <h2 className="text-[16px] sm:text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent truncate">Market Momentum</h2>
+              <h2 className="text-[16px] sm:text-lg font-black text-ocean-800 dark:text-cream-50 truncate">Market Momentum</h2>
 
               {/* Time Range Selector */}
               <div className="flex gap-1.5 sm:gap-2 mt-1.5 sm:mt-2 overflow-x-auto pb-1 scrollbar-hide">
@@ -403,7 +402,7 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
                     key={r}
                     onClick={() => setRange(r)}
                     className={`px-2.5 sm:px-3 py-1 text-[9px] sm:text-[10px] font-bold rounded-lg transition-all border whitespace-nowrap flex items-center gap-1.5 ${effectiveRange === r
-                      ? 'bg-gradient-to-r from-ocean-600 to-ocean-700 text-cream-50 border-coral-400/50 shadow-md shadow-ocean-600/20'
+                      ? 'bg-ocean-600 text-cream-50 border-coral-400/50 shadow-md shadow-ocean-600/20'
                       : 'bg-cream-100 dark:bg-ocean-800/70 text-ocean-800 dark:text-cream-200 border-cream-300 dark:border-ocean-700 hover:border-coral-400/50 hover:bg-cream-200/70 dark:hover:bg-ocean-800'
                       }`}
                   >
@@ -493,21 +492,6 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
         <div className={`w-full transition-all duration-500 ${showMACD ? 'h-[350px]' : (isEmbedded ? 'h-[400px]' : 'h-[500px]')}`}>
           <ResponsiveContainer width="100%" height={showMACD ? 350 : (isEmbedded ? 400 : 500)}>
             <ComposedChart data={effectiveRange === '1D' && referencePrice ? chartData : points} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} syncId="priceChart">
-              <defs>
-                <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#2274CD" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#2274CD" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="colorPriceGreen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#2274CD" stopOpacity={0.32} />
-                  <stop offset="95%" stopColor="#2274CD" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="colorPriceRed" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#F96144" stopOpacity={0.32} />
-                  <stop offset="95%" stopColor="#F96144" stopOpacity={0} />
-                </linearGradient>
-
-              </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#134686" vertical={false} opacity={0.12} />
 
               <XAxis
@@ -649,8 +633,8 @@ export const ChartSection = ({ ticker: propTicker, onTickerChange, isEmbedded }:
                 <Area
                   yAxisId="left" type="linear" dataKey="close" name="Price"
                   stroke={isGaining === true ? '#2274CD' : isGaining === false ? '#F96144' : '#2274CD'}
-                  fill={isGaining === true ? 'url(#colorPriceGreen)' : isGaining === false ? 'url(#colorPriceRed)' : 'url(#colorPrice)'}
-                  fillOpacity={1} strokeWidth={2.5} dot={false}
+                  fill={isGaining === true ? '#2274CD' : isGaining === false ? '#F96144' : '#2274CD'}
+                  fillOpacity={0.12} strokeWidth={2.5} dot={false}
                   activeDot={{ r: 4, strokeWidth: 0 }}
                 />
               )}

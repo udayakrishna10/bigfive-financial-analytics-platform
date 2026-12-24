@@ -123,14 +123,12 @@ export function CryptoCards({ onTickerSelect, historicalData = [], realtimeUpdat
                     <div
                         key={symbol}
                         onClick={() => onTickerSelect?.(symbol)}
-                        className={`relative overflow-hidden bg-gradient-to-br p-4 rounded-2xl border shadow-lg flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer flex-1
+                        className={`relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-4 rounded-2xl border shadow-lg flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer flex-1
                             ${symbol === 'BTC' ? 
-                                'from-cream-50 via-cream-100/90 to-coral-50/50 dark:from-ocean-900 dark:via-ocean-900/90 dark:to-coral-950/25 border-cream-300 dark:border-ocean-800/70 hover:border-coral-400 dark:hover:border-coral-400/50 shadow-coral-500/5' : 
-                                'from-cream-50 via-cream-100/90 to-ocean-50/60 dark:from-ocean-900 dark:via-ocean-900/90 dark:to-ocean-950 border-cream-300 dark:border-ocean-800/70 hover:border-ocean-400 dark:hover:border-ocean-400/50 shadow-ocean-500/5'
+                                'border-cream-300 dark:border-ocean-800/70 hover:border-coral-400 dark:hover:border-coral-400/50 shadow-coral-500/5' : 
+                                'border-cream-300 dark:border-ocean-800/70 hover:border-ocean-400 dark:hover:border-ocean-400/50 shadow-ocean-500/5'
                             }`}
                     >
-                        {/* Grid Background Overlay */}
-                        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
 
                         {/* Top Header */}
                         <div className="relative flex justify-between items-start mb-2 z-10">

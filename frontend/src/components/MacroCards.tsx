@@ -67,15 +67,14 @@ export function MacroCards() {
 
     return (
         <div className="flex flex-col gap-2">
-            {/* Header with Blue, Cream & Coral Gradient Background */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0">
-                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+            {/* Header */}
+            <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-3 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-sm flex-shrink-0">
                 <div className="relative flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                         <div className="p-1 bg-ocean-500/10 rounded-lg border border-ocean-500/20">
                             <Globe className="text-ocean-600 dark:text-ocean-300" size={14} />
                         </div>
-                        <h2 className="text-sm font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Economic Indicators</h2>
+                        <h2 className="text-sm font-black text-ocean-800 dark:text-cream-50">Economic Indicators</h2>
                     </div>
                     <span className="text-[9px] text-ocean-700 dark:text-cream-300 font-mono font-bold border border-cream-300 dark:border-ocean-700 px-1.5 py-0.5 rounded-lg bg-cream-100 dark:bg-ocean-800">
                         FRED

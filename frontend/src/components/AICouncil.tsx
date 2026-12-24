@@ -246,15 +246,14 @@ export const AICouncil = () => {
     return (
         <div className="flex flex-col space-y-6 w-full max-w-7xl mx-auto pb-10">
             {/* --- Control Header --- */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/50 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-xl shadow-ocean-900/5 transition-all duration-500">
-                <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+            <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-5 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-xl shadow-ocean-900/5 transition-all duration-500">
                 <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
                     <div className="flex items-center gap-4">
                         <div className={`p-3 bg-ocean-500/10 rounded-2xl border border-ocean-500/20 ${loading ? 'animate-pulse scale-110' : ''}`}>
                             <Users className="text-ocean-600 dark:text-ocean-300" size={24} />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">
+                            <h2 className="text-2xl font-black text-ocean-800 dark:text-cream-50">
                                 AI Strategic Council
                             </h2>
                             <p className="text-xs text-ocean-700/80 dark:text-cream-300/70 font-bold uppercase tracking-[0.2em] flex items-center gap-2">
@@ -283,7 +282,7 @@ export const AICouncil = () => {
                     <button
                         onClick={convene}
                         disabled={loading || selectedTickers.length === 0}
-                        className="flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-ocean-600 to-coral-500 hover:from-ocean-700 hover:to-coral-600 text-cream-50 rounded-xl font-black text-sm shadow-xl shadow-coral-500/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
+                        className="flex items-center gap-3 px-8 py-3 bg-ocean-600 hover:bg-ocean-700 text-cream-50 rounded-xl font-black text-sm shadow-xl shadow-ocean-600/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
                     >
                         {loading ? <Loader2 className="animate-spin" size={20} /> : <Zap size={20} />}
                         {loading ? 'ANALYZING PORTFOLIO...' : 'CONVENE COUNCIL'}
@@ -320,17 +319,15 @@ export const AICouncil = () => {
                             return rounds.map((round, ri) => {
                                 const isRound1 = round.round === 1;
                                 const theme = isRound1
-                                    ? "from-blue-600 via-indigo-600 to-cyan-500"
-                                    : "from-purple-600 via-fuchsia-600 to-pink-500";
+                                    ? "bg-blue-600"
+                                    : "bg-purple-600";
                                 const bgGlow = isRound1 ? "bg-blue-500/10" : "bg-fuchsia-500/10";
                                 const borderCol = isRound1 ? "border-blue-500/30" : "border-fuchsia-500/30";
                                 const accentBorder = isRound1 ? "border-blue-500/10" : "border-fuchsia-500/10";
 
                                 return (
-                                    <div key={`round-group-${ri}`} className="relative overflow-hidden bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-950 dark:to-black border-2 border-slate-200/60 dark:border-white/5 rounded-[2.5rem] p-6 shadow-2xl animate-in fade-in slide-in-from-bottom-6 duration-1000">
-                                        <div className="absolute inset-0 bg-grid-slate-200/50 dark:bg-grid-slate-800/20 [mask-image:linear-gradient(0deg,transparent,rgba(255,255,255,0.05))]" style={{ backgroundSize: '16px 16px' }} />
-
-                                        <div className={`relative mb-4 overflow-hidden bg-gradient-to-r ${theme} p-[1px] rounded-2xl shadow-lg`}>
+                                    <div key={`round-group-${ri}`} className="relative overflow-hidden bg-white dark:bg-slate-950 border-2 border-slate-200/60 dark:border-white/5 rounded-[2.5rem] p-6 shadow-2xl animate-in fade-in slide-in-from-bottom-6 duration-1000">
+                                        <div className={`relative mb-4 overflow-hidden ${theme} p-[1px] rounded-2xl shadow-lg`}>
                                             <div className="relative bg-slate-950/90 dark:bg-slate-950 px-6 py-2 rounded-[15px] flex items-center justify-between">
                                                 <div className="absolute inset-0 bg-grid-white/[0.03]" style={{ backgroundSize: '12px 12px' }} />
                                                 <div className="relative flex items-center gap-4">
@@ -431,9 +428,8 @@ export const AICouncil = () => {
                     </div>
 
                     {chairmanRuling && chairmanRuling.portfolio_resolution && (
-                        <div className="mt-12 relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 border-2 border-indigo-500/30 rounded-[2.5rem] p-1 shadow-2xl animate-in fade-in zoom-in-95 duration-1000">
-                            <div className="bg-slate-900/40 backdrop-blur-3xl rounded-[2.4rem] p-8 relative overflow-hidden">
-                                <div className="absolute inset-0 bg-grid-indigo-500/[0.03] [mask-image:linear-gradient(0deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))]" style={{ backgroundSize: '24px 24px' }} />
+                        <div className="mt-12 relative overflow-hidden bg-slate-950 border-2 border-indigo-500/30 rounded-[2.5rem] p-1 shadow-2xl animate-in fade-in zoom-in-95 duration-1000">
+                            <div className="bg-slate-900/90 rounded-[2.4rem] p-8 relative overflow-hidden">
 
                                 {/* Phase 01 & 02: Deliberation Synthesis */}
                                 <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-4 mb-10">

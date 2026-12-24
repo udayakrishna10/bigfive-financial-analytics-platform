@@ -52,11 +52,11 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
 
   if (error) {
     return (
-      <div className="p-8 bg-gradient-to-br from-coral-50 to-cream-100 dark:from-ocean-900 dark:to-coral-950/60 border border-coral-200 dark:border-coral-800/40 rounded-3xl text-center shadow-xl">
+      <div className="p-8 bg-coral-50 dark:bg-ocean-900 border border-coral-200 dark:border-coral-800/40 rounded-3xl text-center shadow-xl">
         <AlertTriangle className="mx-auto text-coral-500 dark:text-coral-400 mb-4" size={40} />
         <h3 className="text-xl font-bold text-ocean-950 dark:text-cream-50 mb-2">Connection Error</h3>
         <p className="text-ocean-800 dark:text-coral-200 text-sm mb-6">{error}</p>
-        <button onClick={loadData} className="px-6 py-3 bg-gradient-to-r from-ocean-600 to-coral-500 hover:from-ocean-700 hover:to-coral-600 text-cream-50 rounded-xl text-sm font-semibold transition-all shadow-lg hover:shadow-xl">
+        <button onClick={loadData} className="px-6 py-3 bg-ocean-600 hover:bg-ocean-700 text-cream-50 rounded-xl text-sm font-semibold transition-all shadow-lg hover:shadow-xl">
           Retry Connection
         </button>
       </div>
@@ -70,12 +70,10 @@ export const Dashboard = ({ onTickerSelect }: DashboardProps) => {
   return (
     <div className="flex flex-col gap-4 w-full max-w-[1600px] mx-auto h-full lg:overflow-hidden pb-2">
       {/* Tech Stocks Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-cream-50 via-cream-100/90 to-ocean-50/60 dark:from-ocean-900/90 dark:via-ocean-900/80 dark:to-ocean-950 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
-        <div className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none" />
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-coral-500/10 blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden bg-cream-50 dark:bg-ocean-900 p-4 rounded-2xl border border-cream-300 dark:border-ocean-800/70 shadow-lg shadow-ocean-900/5 flex-shrink-0">
         <div className="relative">
           <div className="flex justify-between items-center mb-2.5">
-            <h2 className="text-lg font-black bg-gradient-to-r from-ocean-800 via-ocean-600 to-coral-500 dark:from-cream-50 dark:via-ocean-300 dark:to-coral-400 bg-clip-text text-transparent">Tech Stocks</h2>
+            <h2 className="text-lg font-black text-ocean-800 dark:text-cream-50">Tech Stocks</h2>
             {isLive && (
               <div className="flex items-center gap-1.5 px-2.5 py-0.5 bg-coral-500/10 dark:bg-coral-500/15 rounded-full border border-coral-500/25">
                 <Radio className="text-coral-500 animate-pulse" size={12} />
